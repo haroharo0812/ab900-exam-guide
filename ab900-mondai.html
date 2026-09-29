@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB-900 出題編（模擬問題集・追加方式）</title>
+<style>
+  :root{
+    --navy:#1a2b4a; --blue:#0f6cbd; --lightblue:#eaf3fb; --border:#d5dde6;
+    --bg:#f7f9fb; --card:#fff; --text:#22303f; --muted:#5b6b7c;
+    --ok:#2e7d32; --ng:#c62828;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Yu Gothic UI","Meiryo",sans-serif; background:var(--bg); color:var(--text); line-height:1.75; font-size:15px;}
+  .wrap{max-width:980px; margin:0 auto; padding:24px 16px 80px;}
+  header.hero{background:linear-gradient(135deg,#2b3d1f,#4a6b2f); color:#fff; border-radius:12px; padding:30px; margin-bottom:22px;}
+  header.hero h1{font-size:24px; margin-bottom:6px;}
+  header.hero .sub{opacity:.9; font-size:13.5px;}
+  .info{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 20px; margin-bottom:20px; font-size:13.5px;}
+  .info b.t{color:var(--navy);}
+  .dayblock{margin-bottom:34px;}
+  h2.day{background:var(--navy); color:#fff; padding:10px 16px; border-radius:8px; font-size:17px; margin-bottom:12px;}
+  h2.day .cnt{font-size:12.5px; opacity:.85; margin-left:10px;}
+  .q{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px;}
+  .q .qhead{font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .q .qhead .dom{display:inline-block; background:var(--lightblue); color:var(--navy); padding:1px 8px; border-radius:8px; margin-right:6px;}
+  .q .qhead .typ{display:inline-block; background:#f3e8fd; color:#6a1b9a; padding:1px 8px; border-radius:8px;}
+  .q .stem{font-weight:bold; margin-bottom:10px;}
+  .q .stem .en{font-weight:normal; font-size:12px; color:var(--muted); display:block; margin-top:2px;}
+  .opts label{display:block; padding:7px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; cursor:pointer; background:#fbfcfe;}
+  .opts label:hover{background:var(--lightblue);}
+  .opts input{margin-right:8px;}
+  .ynrow{display:flex; align-items:center; gap:12px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; background:#fbfcfe; flex-wrap:wrap;}
+  .ynrow .st{flex:1; min-width:220px;}
+  .ynrow label{cursor:pointer; white-space:nowrap;}
+  .ynrow input{margin-right:4px;}
+  .exp{display:none; margin-top:10px; border-radius:8px; padding:10px 14px; font-size:13.5px; background:#f1f8e9; border:1px solid #c5e1a5;}
+  .exp .ans{font-weight:bold; color:var(--ok);}
+  .q.correct{border-color:var(--ok); box-shadow:0 0 0 1px var(--ok);}
+  .q.wrong{border-color:var(--ng); box-shadow:0 0 0 1px var(--ng);}
+  .q .mark{float:right; font-weight:bold; display:none;}
+  .q.correct .mark.o{display:inline; color:var(--ok);}
+  .q.wrong .mark.x{display:inline; color:var(--ng);}
+  .gradebar{position:sticky; bottom:0; background:var(--navy); color:#fff; border-radius:10px; padding:12px 18px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-top:20px;}
+  .gradebar button{background:#ffca28; border:none; color:#333; font-weight:bold; padding:8px 20px; border-radius:8px; cursor:pointer; font-size:14px;}
+  .gradebar button:hover{filter:brightness(1.06);}
+  .gradebar .score{font-size:15px;}
+  footer{margin-top:36px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px;}
+  a{color:var(--blue);}
+  @media (max-width:640px){ header.hero{padding:20px 16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>AB-900 出題編（模擬問題集）</h1>
+  <div class="sub">Microsoft 365 Copilot and Agent Administration Fundamentals｜毎回の依頼ごとに問題セットを追加し、最終的に全サブスキルを網羅する方式<br>
+  現在の収録：<b>第1回（2026年7月26日）全39問＋第2回（2026年7月27日）全39問＝計78問</b>｜解説は別ファイル「ab900-kaisetsu.html」参照</div>
+</header>
+
+<div class="info">
+  <b class="t">使い方・方針：</b>
+  ①各問に解答→ページ下部の「採点する」で一括採点と全解説表示。
+  ②本試験は<b>英語のみ提供</b>のため、設問に英語キーワードを併記しています（英語の設問文に慣れるため）。
+  ③出題形式は本番同様に「択一」「複数選択」「はい/いいえ（Yes/No）」を混在（実際の形式は非公開のため、公式試験サンドボックスとFundamentals試験の一般的傾向に基づく<b>推定再現</b>です）。
+  ④網羅状況は各回ヘッダーに記載。未カバー領域は次回以降で追加します。
+</div>
+
+<!-- ================= 第1回 ================= -->
+<div class="dayblock" id="day1">
+<h2 class="day">第1回（2026年7月26日）<span class="cnt">全39問｜配分：ドメイン1×13問／ドメイン2×15問／ドメイン3×11問（本番比率に準拠）</span></h2>
+<div id="quiz-day1"></div>
+</div>
+
+<!-- ================= 第2回 ================= -->
+<div class="dayblock" id="day2">
+<h2 class="day">第2回（2026年7月27日）<span class="cnt">全39問｜配分：ドメイン1×13問／ドメイン2×15問／ドメイン3×11問｜第1回で未カバーの領域（管理センター・Teams/グループ・デバイス管理・監査/保持の詳細・エージェント種別と展開管理）を重点出題</span></h2>
+<div id="quiz-day2"></div>
+</div>
+
+<div class="gradebar">
+  <button onclick="grade()">採点する</button>
+  <span class="score" id="scorebox">未採点</span>
+  <span style="font-size:12px; opacity:.85;">目安：本番合格ライン70%（700/1000点）</span>
+</div>
+
+<footer>
+  AB-900 出題編｜2026年7月26日 第1回作成／2026年7月27日 第2回追加（計78問）｜準拠：公式Study Guide（Skills measured as of July 22, 2026）<br>
+  問題はAIによる想定問題であり、実際の試験問題の転載ではありません。実問題の再現を保証するものではありません。
+</footer>
+</div>
+
+<script>
+// ======== 問題データ（毎回このQUESTIONSに配列を追加していく） ========
+// type: "single"=択一 / "multi"=複数選択 / "yn"=各記述にはい/いいえ
+const DAY1 = [
+ // ---------- ドメイン1 (13問) ----------
+ {d:"D1", type:"single",
+  q:"1,000人の従業員に Microsoft 365 E3 ライセンスを効率的に割り当て、退職時には自動的に割り当てを解除したい。最も適切な方法はどれか。",
+  en:"You need to assign licenses to 1,000 users efficiently and remove them automatically when users leave. What should you use?",
+  opts:["各ユーザーに個別にライセンスを割り当てる","Microsoft Entra ID のグループベースライセンスを使用する","PowerShell スクリプトを毎日手動実行する","全ユーザーに管理者ロールを付与する"],
+  a:[1],
+  exp:"グループベースライセンス（group-based licensing）を使うと、グループのメンバーシップに連動してライセンスが自動割当・自動剥奪される。大規模組織での推奨方式。"},
+ {d:"D1", type:"single",
+  q:"Microsoft 365 にカスタムドメイン contoso.com を追加する際、ドメイン所有権の確認のために通常 DNS に追加するレコードはどれか。",
+  en:"Which DNS record is typically added to verify domain ownership when adding a custom domain?",
+  opts:["Aレコード","TXTレコード","CNAMEレコード（autodiscover）","NSレコード"],
+  a:[1],
+  exp:"所有権確認には TXT レコード（または代替として MX）を追加する。autodiscover の CNAME や MX は検証後のサービス構成で使用する。"},
+ {d:"D1", type:"single",
+  q:"総務部の共通アドレス info@contoso.com で、複数のメンバーがメールを受信し、同じアドレスから返信もできるようにしたい。Exchange 管理センターで作成すべきオブジェクトはどれか。",
+  en:"Multiple users must receive and reply from a common address. What should you create in the Exchange admin center?",
+  opts:["配布グループ","共有メールボックス","動的配布グループ","メール連絡先"],
+  a:[1],
+  exp:"共有メールボックス（shared mailbox）は複数人での受信・代理送信が可能で、50GBまでライセンス不要。配布グループは配信のみで、グループのアドレスからの返信共有ボックスとしては機能しない。"},
+ {d:"D1", type:"single",
+  q:"SharePoint 管理センターから管理者が直接作成・管理できるオブジェクトはどれか。",
+  en:"Which object can an administrator create directly from the SharePoint admin center?",
+  opts:["ドキュメントライブラリ","フォルダー","サイト","リストのビュー"],
+  a:[2],
+  exp:"SharePoint管理センターで管理する単位はサイト。ライブラリやフォルダーはサイト内部でサイト所有者/メンバーが作成する。"},
+ {d:"D1", type:"yn",
+  q:"SharePoint サイトの既定のアクセス許可について、各記述が正しいか判定せよ。",
+  en:"For each statement about SharePoint site permissions, select Yes or No.",
+  sts:[
+    {s:"サイト所有者（Owner）はサイトのアクセス許可を管理できる", a:true},
+    {s:"サイト訪問者（Visitor）は既定でコンテンツを編集できる", a:false},
+    {s:"ライブラリはサイトから権限を継承するのが既定である", a:true}
+  ],
+  exp:"所有者＝フルコントロール、メンバー＝編集、訪問者＝読み取りのみ。権限は既定でサイト→ライブラリ→アイテムへ継承される。"},
+ {d:"D1", type:"single",
+  q:"営業部のユーザーにのみ、Teams でのチャットメッセージの削除を禁止したい。Teams 管理センターで使用すべきものはどれか。",
+  en:"You need to prevent only Sales users from deleting chat messages in Teams. What should you use?",
+  opts:["会議ポリシー","メッセージングポリシーを作成し営業部ユーザーに割り当てる","アプリのセットアップポリシー","組織全体設定を変更する"],
+  a:[1],
+  exp:"メッセージ送信・削除・編集などのチャット動作はメッセージングポリシーで制御し、特定ユーザー/グループに割り当てる。組織全体設定の変更では全員に影響してしまう。"},
+ {d:"D1", type:"multi",
+  q:"ゼロトラストの中核原則に含まれるものを 3 つ選べ。",
+  en:"Select the three core Zero Trust principles.",
+  opts:["明示的に検証する（Verify explicitly）","最小特権アクセスを使用する（Use least privilege access）","侵害を想定する（Assume breach）","境界内はすべて信頼する（Trust the perimeter）","常にVPNを使用する"],
+  a:[0,1,2],
+  exp:"ゼロトラスト3原則＝明示的に検証・最小特権・侵害想定。「境界内は信頼」は従来型（境界防御）の考え方で誤り。"},
+ {d:"D1", type:"single",
+  q:"「ユーザーが誰であるかを確認するプロセス」と「ユーザーが何にアクセスできるかを決定するプロセス」の正しい組み合わせはどれか。",
+  en:"Which pair correctly matches identity concepts?",
+  opts:["前者＝認可、後者＝認証","前者＝認証（Authentication）、後者＝認可（Authorization）","両方とも認証","前者＝SSO、後者＝MFA"],
+  a:[1],
+  exp:"認証（AuthN）＝本人確認、認可（AuthZ）＝アクセス権の決定。頻出の基本問題。"},
+ {d:"D1", type:"single",
+  q:"フィッシング耐性（phishing-resistant）が最も高い認証方法はどれか。",
+  en:"Which authentication method is phishing-resistant?",
+  opts:["SMS ワンタイムコード","音声通話","FIDO2 セキュリティキー（パスキー）","秘密の質問"],
+  a:[2],
+  exp:"FIDO2セキュリティキー/パスキーとWindows Hello for Businessはフィッシング耐性のある認証。SMS/音声は最も弱い方式とされる。"},
+ {d:"D1", type:"single",
+  q:"社内デバイスのエンドポイント（EDR）保護を担当する Microsoft Defender XDR の構成製品はどれか。",
+  en:"Which Defender XDR component protects endpoints/devices?",
+  opts:["Microsoft Defender for Office 365","Microsoft Defender for Endpoint","Microsoft Defender for Identity","Microsoft Defender for Cloud Apps"],
+  a:[1],
+  exp:"Endpoint＝デバイス（EDR/脆弱性管理）、Office 365＝メール・コラボ、Identity＝オンプレAD由来のID脅威、Cloud Apps＝SaaS（CASB）。この対応付けは最頻出。"},
+ {d:"D1", type:"single",
+  q:"「社外ネットワークからアクセスする場合のみ MFA を要求する」を実現する Microsoft Entra の機能はどれか。",
+  en:"Which Entra feature requires MFA only when users sign in from outside the corporate network?",
+  opts:["セルフサービスパスワードリセット（SSPR）","条件付きアクセスポリシー","Identity Secure Score","グループベースライセンス"],
+  a:[1],
+  exp:"条件付きアクセス（conditional access）は場所・デバイス・リスク等のシグナルを評価し、MFA要求などの付与制御を適用する。Entra ID P1以上が必要。"},
+ {d:"D1", type:"single",
+  q:"管理者ロールを常時付与せず、必要なときだけ時間制限付きで昇格（アクティブ化）させる機能はどれか。",
+  en:"Which feature provides just-in-time, time-bound activation of admin roles?",
+  opts:["条件付きアクセス","Privileged Identity Management（PIM）","Microsoft Purview 監査","動的グループ"],
+  a:[1],
+  exp:"PIM は Eligible（資格あり）→ Activate（アクティブ化）のJITモデルで常設管理者を削減する。Entra ID P2 が必要。"},
+ {d:"D1", type:"single",
+  q:"ユーザーから「サインインがブロックされた」と報告があった。どの条件付きアクセスポリシーが適用されたかを確認するために最初に見るべき場所はどれか。",
+  en:"A user reports a blocked sign-in. Where should you look first to see which conditional access policy applied?",
+  opts:["Microsoft Entra のサインインログ","SharePoint 管理センター","Microsoft Purview Data Explorer","Teams 管理センターの通話品質ダッシュボード"],
+  a:[0],
+  exp:"Entraサインインログには失敗理由・適用された条件付きアクセスポリシー・MFA結果が記録される。サインイン問題調査の第一歩。リスクサインインはEntra ID Protectionのレポートで確認。"},
+
+ // ---------- ドメイン2 (15問) ----------
+ {d:"D2", type:"single",
+  q:"退職予定の従業員による大量のファイルダウンロードなど、組織内部の危険な行動をリスクスコア付きで検出する Microsoft Purview のソリューションはどれか。",
+  en:"Which Purview solution detects risky activities such as mass downloads by departing employees?",
+  opts:["Data Loss Prevention（DLP）","Insider Risk Management","Communication Compliance","Compliance Manager"],
+  a:[1],
+  exp:"Insider Risk Management（IRM）は内部関係者の行動（退職者のデータ持出等）をシグナル相関でリスクスコア化する。既定でユーザー名は仮名化される。"},
+ {d:"D2", type:"single",
+  q:"Teams のメッセージに含まれるハラスメントや不適切な言葉を検出し、レビュー担当者が調査・対応できるようにするソリューションはどれか。",
+  en:"Which solution detects inappropriate language in Teams messages for reviewer investigation?",
+  opts:["Insider Risk Management","Communication Compliance","Data Lifecycle Management","eDiscovery (Premium)"],
+  a:[1],
+  exp:"Communication Compliance はメッセージ内容（ハラスメント・脅迫・機密共有等）の規程違反を検出する。IRM（行動）との対比で覚える。"},
+ {d:"D2", type:"single",
+  q:"「社外秘」文書に暗号化と透かしを自動適用し、ファイルが組織外へ移動しても保護を維持したい。使用すべき機能はどれか。",
+  en:"You need to encrypt and watermark confidential documents with protection that travels with the file. What should you use?",
+  opts:["保持ラベル","秘密度ラベル","DLP ポリシーヒント","共有リンクの有効期限"],
+  a:[1],
+  exp:"秘密度ラベル（sensitivity label）は暗号化・透かし・アクセス制限をコンテンツに埋め込み、ファイルの移動先でも保護が追従する。保持ラベルは保持/削除の管理用。"},
+ {d:"D2", type:"single",
+  q:"クレジットカード番号やマイナンバーのようなパターンを検出するために Microsoft Purview で使用される組み込みの定義はどれか。",
+  en:"What is the built-in Purview definition used to detect patterns like credit card numbers?",
+  opts:["トレーニング可能な分類子","機密情報の種類（Sensitive Information Types）","保持ポリシー","アダプティブスコープ"],
+  a:[1],
+  exp:"SIT はパターン（正規表現＋チェックサム＋近接キーワード）で機密情報を検出する。トレーニング可能な分類子はサンプル学習でカテゴリ（履歴書・ソースコード等）を判定する方式。"},
+ {d:"D2", type:"yn",
+  q:"保持（retention）の原則について、各記述が正しいか判定せよ。",
+  en:"For each statement about retention, select Yes or No.",
+  sts:[
+    {s:"保持と削除が競合した場合、保持が優先される", a:true},
+    {s:"保持ポリシーはアイテム単位、保持ラベルは場所単位で適用される", a:false},
+    {s:"保持期間中にユーザーが削除したメールも、保全領域に保持される", a:true}
+  ],
+  exp:"競合原則の第一は「保持は削除に優先」。ポリシー＝場所（Exchange/SharePoint等）単位、ラベル＝アイテム単位（記述は逆なので誤り）。保持中の削除アイテムはRecoverable Items/Preservation Hold Libraryに残る。"},
+ {d:"D2", type:"single",
+  q:"Microsoft 365 Copilot のデータアクセスについて最も正しい記述はどれか。",
+  en:"Which statement about Microsoft 365 Copilot data access is correct?",
+  opts:["Copilot はテナント内のすべてのデータにアクセスできる","Copilot はサインインユーザーがアクセス許可を持つデータにのみアクセスできる","Copilot は管理者のデータのみ参照する","Copilot はインターネット上の公開データのみ使用する"],
+  a:[1],
+  exp:"最重要原則：Copilotはユーザー本人の権限の範囲内のデータのみ参照する。権限を超えた閲覧はできない。リスクは「権限が広すぎる状態（過剰共有）の顕在化」である。"},
+ {d:"D2", type:"single",
+  q:"Copilot がプロンプトに組織データの文脈を付加して応答品質を高める処理は何と呼ばれ、何を経由して行われるか。",
+  en:"What is the process of adding organizational context to prompts, and via what service?",
+  opts:["ファインチューニング — Azure ML 経由","グラウンディング（grounding）— Microsoft Graph 経由","キャッシング — Exchange 経由","インデックス作成 — Bing 経由"],
+  a:[1],
+  exp:"Copilot は Microsoft Graph（＋セマンティックインデックス）でユーザーのメール・ファイル・会議等の関連データを取得し、プロンプトに文脈として付加（グラウンディング）してから LLM に送る。"},
+ {d:"D2", type:"yn",
+  q:"Copilot とデータ保護について、各記述が正しいか判定せよ。",
+  en:"For each statement about Copilot data protection, select Yes or No.",
+  sts:[
+    {s:"ユーザーのプロンプトと応答は基盤 LLM の学習に使用される", a:false},
+    {s:"暗号化する秘密度ラベルで EXTRACT 権限がない場合、Copilot はその内容を応答に使用できない", a:true},
+    {s:"Copilot の応答には参照元コンテンツの秘密度ラベルが継承される", a:true}
+  ],
+  exp:"プロンプト/応答はLLM学習に使われない（公式コミットメント）。暗号化ラベルの権限（EXTRACT）は尊重され、応答は参照元のうち最上位のラベルを継承する。"},
+ {d:"D2", type:"multi",
+  q:"Microsoft の責任ある AI の 6 原則に含まれるものをすべて選べ（3 つ）。",
+  en:"Select three of Microsoft's responsible AI principles.",
+  opts:["公平性（Fairness）","透明性（Transparency）","アカウンタビリティ（Accountability）","収益性（Profitability)","スピード（Velocity）"],
+  a:[0,1,2],
+  exp:"6原則＝公平性・信頼性と安全性・プライバシーとセキュリティ・包括性・透明性・アカウンタビリティ。収益性・スピードは含まれない。"},
+ {d:"D2", type:"single",
+  q:"GDPR や ISO 27001 などの規制への準拠状況をスコアで可視化し、改善アクションを提示する Purview の機能はどれか。",
+  en:"Which Purview capability provides a compliance score and improvement actions for regulations like GDPR?",
+  opts:["Compliance Manager","Activity explorer","DSPM for AI","Content search"],
+  a:[0],
+  exp:"Compliance Manager は規制テンプレートに基づく評価（assessment）とコンプライアンススコア、改善アクションを提供する。"},
+ {d:"D2", type:"single",
+  q:"組織内のどの場所に、どの機密情報（SIT 一致アイテム）が何件存在するかをドリルダウンして確認するツールはどれか。",
+  en:"Which tool shows where classified/sensitive items are located across the organization?",
+  opts:["Activity explorer","Data Explorer（Content explorer）","Compliance Manager","Entra サインインログ"],
+  a:[1],
+  exp:"Data Explorer（旧Content explorer）＝データの「所在」。Activity explorer＝ラベル変更やDLP一致などの「操作・行動」。この対比が頻出。"},
+ {d:"D2", type:"single",
+  q:"ユーザーによる秘密度ラベルのダウングレード（格下げ）操作を監視したい。使用すべきツールはどれか。",
+  en:"Which tool should you use to monitor label downgrade activities?",
+  opts:["Data Explorer","Activity explorer","Compliance Manager","保持ポリシー"],
+  a:[1],
+  exp:"Activity explorer はラベル適用・変更・削除、DLP一致、ファイル操作などのアクティビティを時系列で可視化する。"},
+ {d:"D2", type:"single",
+  q:"Copilot だけでなく他社の生成 AI サービスの利用状況も可視化し、プロンプト内の機密情報リスクを検出、推奨ポリシーをワンクリックで展開できる Purview の機能はどれか。",
+  en:"Which Purview capability discovers AI activity across Copilot and third-party AI, with one-click policies?",
+  opts:["eDiscovery (Standard)","Data Security Posture Management（DSPM）for AI","Endpoint DLP","Information Barriers"],
+  a:[1],
+  exp:"DSPM for AI（旧AI Hub）は組織のAI利用の可視化・リスク検出・推奨事項（ワンクリックポリシー）を提供する。AB-900の目玉トピック。"},
+ {d:"D2", type:"single",
+  q:"訴訟対応のため、特定キーワードを含むメールとファイルを組織横断で検索してエクスポートしたい。使用すべき Purview の機能はどれか。",
+  en:"You need to search mailboxes and sites for specific keywords and export results. What should you use?",
+  opts:["Content search（eDiscovery）","Activity explorer","DLP アラートダッシュボード","Compliance Manager"],
+  a:[0],
+  exp:"Content search はメールボックス・SharePoint・OneDrive・Teams横断のキーワード検索とエクスポートを提供する。ケース管理・ホールドが必要なら eDiscovery (Standard/Premium)。"},
+ {d:"D2", type:"single",
+  q:"Copilot 展開前に「Everyone except external users」に共有されているサイトや共有リンクの多いサイトを特定したい。SharePoint 管理センターで使用すべき機能はどれか。",
+  en:"Which SharePoint admin center feature identifies potentially overshared sites before a Copilot rollout?",
+  opts:["データアクセスガバナンス（DAG）レポート","ストレージ使用状況レポート","サイトのごみ箱","アプリカタログ"],
+  a:[0],
+  exp:"DAGレポートは共有リンク多発サイト・EEEU適用サイト・ラベル状況等を可視化し、サイトアクセスレビューや制限付きアクセス制御（RAC）につなげる。過剰共有対策の起点。"},
+
+ // ---------- ドメイン3 (11問) ----------
+ {d:"D3", type:"single",
+  q:"SharePoint Advanced Management の機能のうち、「サイトへのアクセス権はそのままに、Copilot や組織全体検索の結果に表示されないようにする」機能はどれか。",
+  en:"Which SharePoint Advanced Management feature hides a site's content from Copilot and search without changing access?",
+  opts:["制限付きアクセス制御（Restricted Access Control）","制限付きコンテンツ検出（Restricted Content Discovery）","サイトライフサイクル管理","変更履歴レポート"],
+  a:[1],
+  exp:"RCD＝発見（検索/Copilot参照）のみ制限。RAC＝アクセス自体を指定グループに制限。この区別は最重要。（本問はドメイン2/3の境界論点）"},
+ {d:"D3", type:"single",
+  q:"Microsoft 365 Copilot（有償ライセンス）と Microsoft 365 Copilot Chat（追加費用なし）の違いとして正しいものはどれか。",
+  en:"Which statement correctly distinguishes Microsoft 365 Copilot from Copilot Chat?",
+  opts:["Copilot Chat は Word や Excel のアプリ内 Copilot を含む","有償の Microsoft 365 Copilot は Microsoft Graph の仕事データに基づく応答とアプリ内 Copilot を提供する","Copilot Chat には企業データ保護（EDP）がない","両者は完全に同一の機能である"],
+  a:[1],
+  exp:"有償版＝アプリ内Copilot＋Graphグラウンディング付きチャット等のフル機能。Copilot ChatはEDP付きのWebグラウンディングチャットで、エージェントは従量課金で利用可能。"},
+ {d:"D3", type:"single",
+  q:"Copilot の従量課金（pay-as-you-go）の課金単位として正しいものはどれか。",
+  en:"What is the billing unit for Copilot pay-as-you-go?",
+  opts:["ユーザー数/月","メッセージ数","ストレージ容量（GB）","エージェントの個数"],
+  a:[1],
+  exp:"PAYGはメッセージ単位の消費課金。定額のユーザー/月課金は Microsoft 365 Copilot ライセンス。"},
+ {d:"D3", type:"single",
+  q:"従量課金（pay-as-you-go）を有効にするための前提条件はどれか。",
+  en:"What is required to set up Copilot pay-as-you-go?",
+  opts:["Microsoft 365 E5 への全社アップグレード","Azure サブスクリプションと課金ポリシーの構成","オンプレミス Exchange サーバー","Windows 365 ライセンス"],
+  a:[1],
+  exp:"PAYGはAzureサブスクリプション（＋リソースグループ）に紐付けた課金ポリシーを作成して有効化し、対象ユーザー/グループを指定する。請求はAzureコスト管理で確認。"},
+ {d:"D3", type:"single",
+  q:"組織内データと Web データを統合し、複数ステップの調査を経て詳細なリサーチレポートを生成する組み込みエージェントはどれか。",
+  en:"Which built-in agent performs multi-step research and produces detailed reports?",
+  opts:["Analyst","Researcher","Planner","Designer"],
+  a:[1],
+  exp:"Researcher＝複雑な調査・文書統合レポート生成の推論エージェント。Analyst＝数値データ分析（Python実行）。使い分けが頻出。"},
+ {d:"D3", type:"single",
+  q:"複数の Excel ファイルの売上データから、Python コードを実行して傾向分析と予測を行わせたい。使用すべき組み込みエージェントはどれか。",
+  en:"Which built-in agent analyzes raw spreadsheet data using Python execution?",
+  opts:["Researcher","Analyst","SharePoint エージェント","Skills エージェント"],
+  a:[1],
+  exp:"Analystはデータアナリストのように振る舞い、チェーン・オブ・ソート推論とPython実行で生データを分析する。"},
+ {d:"D3", type:"single",
+  q:"人事部の FAQ に自動回答するエージェントを、ノーコードで会話形式（記述）または構成画面から作成できるツールはどれか。",
+  en:"Which tool lets users create a declarative agent with no code from Copilot Chat?",
+  opts:["エージェントビルダー（Copilot の agent builder）","Visual Studio","Azure portal","Exchange 管理センター"],
+  a:[0],
+  exp:"エージェントビルダーはCopilot Chatから起動でき、名前・指示（instructions）・知識源を指定してノーコードで宣言型エージェントを作成できる。本格開発はCopilot Studio。"},
+ {d:"D3", type:"single",
+  q:"作成者が組織全体への公開を申請したエージェントを、管理者が承認・展開する場所はどこか。",
+  en:"Where does an admin approve and deploy agents submitted for organization-wide use?",
+  opts:["Microsoft 365 管理センターの統合アプリ（エージェント管理）","Microsoft Entra の PIM","SharePoint サイトの設定","Microsoft Purview の監査"],
+  a:[0],
+  exp:"エージェントの申請→承認（approve/reject）→展開（対象ユーザー指定）は Microsoft 365 管理センターの統合アプリ／エージェント管理で行う。"},
+ {d:"D3", type:"single",
+  q:"Copilot Studio で作成したエージェントの、環境単位の詳細な分析（セッション数など）やコネクタの DLP ポリシーを管理する場所はどこか。",
+  en:"Where do you manage environment-level analytics and connector DLP for Copilot Studio agents?",
+  opts:["Microsoft 365 管理センター","Power Platform 管理センター（PPAC）","Teams 管理センター","Defender ポータル"],
+  a:[1],
+  exp:"Copilot Studio製エージェントの環境管理・分析・容量/メッセージ消費・コネクタDLPはPPAC。組織全体のエージェント在庫・承認はM365管理センター。この切り分けが頻出想定。"},
+ {d:"D3", type:"single",
+  q:"経営層向けに、Copilot の定着状況や業務への影響（会議時間・メール時間との相関など）を分析するダッシュボードを提供する機能はどれか。",
+  en:"Which capability provides leaders with Copilot adoption and impact analytics?",
+  opts:["Copilot ダッシュボード（Copilot Analytics／Viva Insights）","Entra サインインログ","メッセージセンター","サービス正常性ダッシュボード"],
+  a:[0],
+  exp:"Copilot Analytics（Copilotダッシュボード、Viva Insightsで提供）は定着・利用傾向・影響を分析。管理者の日常監視はM365管理センターの使用状況レポート。"},
+ {d:"D3", type:"yn",
+  q:"プロンプトとエージェントの管理について、各記述が正しいか判定せよ。",
+  en:"For each statement about prompt and agent management, select Yes or No.",
+  sts:[
+    {s:"ユーザーは有用なプロンプトを保存し、他のユーザーと共有できる", a:true},
+    {s:"プロンプトを定期実行（スケジュール）することはできない", a:false},
+    {s:"エージェントのライフサイクルには、公開後の監視や非アクティブ化（棚卸し）も含まれる", a:true}
+  ],
+  exp:"プロンプトは保存・共有・スケジュール実行・削除が可能（Study Guideに明記された出題項目）。エージェントライフサイクルは作成→承認→展開→監視→更新→廃止まで含む。"}
+];
+
+const DAY2 = [
+ // ---------- ドメイン1 (13問) ----------
+ {d:"D1", type:"single",
+  q:"各管理タスクと使用する管理センターの組み合わせとして正しいものはどれか。",
+  en:"Which task-to-admin-center mapping is correct?",
+  opts:["メールフロー（トランスポート）ルールの管理 — Exchange 管理センター","サイトの外部共有レベルの設定 — Teams 管理センター","会議ポリシーの管理 — SharePoint 管理センター","条件付きアクセスの管理 — Exchange 管理センター"],
+  a:[0],
+  exp:"メールフロー＝Exchange管理センター、サイト共有＝SharePoint管理センター、会議ポリシー＝Teams管理センター、条件付きアクセス＝Microsoft Entra管理センター。管理センター対応付けは頻出。"},
+ {d:"D1", type:"single",
+  q:"ヘルプデスク担当者に「ユーザーのパスワードリセットと基本的なユーザー管理」のみを許可したい。最小特権の原則に従い割り当てるべきロールはどれか。",
+  en:"Following least privilege, which role should a helpdesk operator receive for password resets and basic user management?",
+  opts:["グローバル管理者","ユーザー管理者（User Administrator）","Exchange 管理者","課金管理者"],
+  a:[1],
+  exp:"ユーザー管理者はユーザー作成・パスワードリセット等に必要十分。グローバル管理者の常用は最小特権に反する（グローバル管理者は限定数＋PIM運用が推奨）。"},
+ {d:"D1", type:"single",
+  q:"「Exchange Online で現在発生中の障害」を確認する場所と、「今後の機能変更・廃止予定の通知」を確認する場所の正しい組み合わせはどれか。",
+  en:"Where do you check current service incidents vs. upcoming feature changes?",
+  opts:["両方ともメッセージセンター","障害＝サービス正常性（Service health）、変更予定＝メッセージセンター（Message center）","障害＝メッセージセンター、変更予定＝サービス正常性","両方ともサインインログ"],
+  a:[1],
+  exp:"サービス正常性＝インシデント/障害の現況。メッセージセンター＝新機能・変更・廃止の事前告知。M365管理センター内のこの2つの区別は定番問題。"},
+ {d:"D1", type:"single",
+  q:"プロジェクトチームに「共有メールボックス的な受信＋共有ファイル＋予定表＋Teams連携」をまとめて提供したい。作成すべきグループの種類はどれか。",
+  en:"Which group type provides shared mail, files, calendar, and Teams integration?",
+  opts:["配布グループ","セキュリティグループ","Microsoft 365 グループ","メールが有効なセキュリティグループ"],
+  a:[2],
+  exp:"Microsoft 365グループは共有メールボックス・SharePointサイト・予定表・Planner・Teams紐付けまで提供するコラボ単位。配布グループ＝メール配信のみ、セキュリティグループ＝アクセス制御用。"},
+ {d:"D1", type:"single",
+  q:"チーム内の一部メンバーだけが参加できる機密案件用のスペースを、既存のチーム内に作りたい。使用すべきチャネルの種類はどれか。",
+  en:"Which channel type restricts content to a subset of team members?",
+  opts:["標準チャネル","プライベートチャネル","共有チャネル","アナウンスチャネル"],
+  a:[1],
+  exp:"プライベートチャネル＝チーム内の限定メンバーのみ。共有チャネル＝チーム外・組織外の相手とチャネル単位で共有。標準チャネル＝チーム全員。3種の使い分けが頻出。"},
+ {d:"D1", type:"yn",
+  q:"Teams の外部コラボレーションについて、各記述が正しいか判定せよ。",
+  en:"For each statement about Teams external collaboration, select Yes or No.",
+  sts:[
+    {s:"ゲストアクセスは、外部ユーザーをチームのメンバーとして追加し、チャネルやファイルにアクセスさせる機能である", a:true},
+    {s:"外部アクセス（フェデレーション）は、他組織のユーザーとの1:1チャット・通話を可能にするが、チームのメンバーにはしない", a:true},
+    {s:"ゲストユーザーは Microsoft Entra ID に B2B ゲストとして登録されない", a:false}
+  ],
+  exp:"ゲストアクセス＝チームメンバー化（Entra B2Bゲストとして登録される）。外部アクセス＝組織間のチャット/通話のみ。この2概念の対比が最重要。"},
+ {d:"D1", type:"single",
+  q:"組織全体で「サインイン不要の Anyone リンク（誰でもリンク）」での共有を禁止しつつ、特定のサイトではより厳しい制限を課したい。正しい理解はどれか。",
+  en:"How do org-level and site-level external sharing settings interact?",
+  opts:["サイトの共有レベルは組織レベルより緩くできる","サイトの共有レベルは組織レベルの設定より厳しくはできるが、緩くはできない","組織レベルの設定はサイトに影響しない","共有設定はユーザーごとにのみ設定する"],
+  a:[1],
+  exp:"SharePoint/OneDriveの外部共有は「組織レベルが上限」で、サイトはそれ以下（より厳格）にのみ設定できる。Anyoneリンク禁止は組織レベルで設定する。"},
+ {d:"D1", type:"single",
+  q:"従業員の個人所有スマートフォン（BYOD）から会社リソースにアクセスさせるが、デバイス全体は会社管理下に置かない。この場合の Microsoft Entra へのデバイス関連付けはどれか。",
+  en:"Which device identity suits personal (BYOD) devices accessing corporate resources?",
+  opts:["Microsoft Entra 参加（joined）","Microsoft Entra 登録（registered）","ハイブリッド参加","ドメイン参加"],
+  a:[1],
+  exp:"個人所有デバイス＝Entra登録（registered）。会社所有デバイス＝Entra参加（joined）。オンプレADと併用＝ハイブリッド参加。所有形態との対応付けが頻出。"},
+ {d:"D1", type:"single",
+  q:"BYOD端末でデバイス全体を登録させずに、Outlook や Teams アプリ内の会社データのみ（コピー禁止・選択的ワイプ等）を保護したい。使用すべき Intune の機能はどれか。",
+  en:"Which Intune capability protects corporate data within apps without enrolling the device?",
+  opts:["デバイス構成プロファイル","アプリ保護ポリシー（MAM）","コンプライアンスポリシー","Windows Autopilot"],
+  a:[1],
+  exp:"アプリ保護ポリシー（MAM）はデバイス登録なしでアプリ内の会社データを保護（転送制限・暗号化・選択的ワイプ）。デバイス全体の管理はMDM（登録）。MDMとMAMの使い分けが定番。"},
+ {d:"D1", type:"single",
+  q:"Entra ID P1/P2 ライセンスを持たない小規模テナントで、全ユーザーに MFA 登録を含む基本的な保護を無償で適用したい。使用すべきものはどれか。",
+  en:"Without Entra ID P1/P2, what provides baseline protection including MFA for all users?",
+  opts:["条件付きアクセスポリシー","セキュリティの既定値群（Security defaults）","Privileged Identity Management","Identity Protection"],
+  a:[1],
+  exp:"セキュリティの既定値群は無償で全ユーザーMFA登録・レガシー認証ブロック等の基本保護を一括適用する。条件付きアクセス（P1）と併用不可＝どちらか一方、という点も問われる。"},
+ {d:"D1", type:"single",
+  q:"組織のセキュリティ体制を数値化し、「MFA を有効にする」などの改善アクションを優先度付きで提示する機能はどれか。",
+  en:"Which capability scores your security posture and recommends improvement actions?",
+  opts:["Microsoft Secure Score","メッセージセンター","コンプライアンススコアのみ","サインインログ"],
+  a:[0],
+  exp:"Microsoft Secure Score（Defenderポータル）はセキュリティ体制のスコア化と改善アクション提示。コンプライアンススコア（Purview Compliance Manager）は規制準拠の観点で、対比して覚える。"},
+ {d:"D1", type:"single",
+  q:"メール内の URL をクリック時に検査して悪意あるサイトへのアクセスをブロックし、添付ファイルをサンドボックスで解析する機能を提供する製品はどれか。",
+  en:"Which product provides Safe Links and Safe Attachments protection?",
+  opts:["Microsoft Defender for Endpoint","Microsoft Defender for Office 365","Microsoft Defender for Identity","Microsoft Purview DLP"],
+  a:[1],
+  exp:"Defender for Office 365 の Safe Links（クリック時URL検査）と Safe Attachments（添付の起爆解析）。Endpoint＝デバイス、Identity＝オンプレAD。機能名→製品の対応付けも頻出。"},
+ {d:"D1", type:"multi",
+  q:"Microsoft Entra ID で管理されるオブジェクト・機能に該当するものをすべて選べ（3つ）。",
+  en:"Select three objects/features managed in Microsoft Entra ID.",
+  opts:["ユーザーとグループ","エンタープライズアプリケーション（アプリ登録/SSO）","デバイス ID（参加/登録）","メールボックスの保持ポリシー","チームのチャネル"],
+  a:[0,1,2],
+  exp:"Entra IDはID基盤：ユーザー/グループ、アプリ（SSO）、デバイスID、ロール、条件付きアクセス等。メールボックス保持＝Purview/Exchange、チャネル＝Teams管理センターの領域。"},
+
+ // ---------- ドメイン2 (15問) ----------
+ {d:"D2", type:"single",
+  q:"Teams のチャットとチャネルメッセージでクレジットカード番号の送信をブロックしたい。DLP ポリシーの構成で正しいものはどれか。",
+  en:"How should you block credit card numbers in Teams messages with DLP?",
+  opts:["DLPポリシーの適用場所（location）に Teams のチャットとチャネルを含める","DLPはメールのみ対応のため不可能","保持ポリシーを作成する","秘密度ラベルを削除する"],
+  a:[0],
+  exp:"DLPポリシーは場所（Exchange・SharePoint・OneDrive・Teams・エンドポイント・Copilot 等）を選択して適用する。Teamsメッセージの機密情報ブロックはTeamsを場所に含めたDLPで実現。"},
+ {d:"D2", type:"single",
+  q:"DLP で機密情報を含むメール送信をブロックする際、ユーザーに「なぜブロックされたか」をその場で通知し教育したい。使用すべき機能はどれか。",
+  en:"Which DLP feature notifies and educates users at the moment of a policy match?",
+  opts:["ポリシーヒント（policy tips）","監査ログ","アダプティブスコープ","保持ラベル"],
+  a:[0],
+  exp:"ポリシーヒントはOutlook等の画面上に警告を表示し、ユーザー教育と誤送信防止を両立する。管理者向けにはインシデントレポート/アラートが送られる。"},
+ {d:"D2", type:"single",
+  q:"会社支給PCから USB メモリへの機密ファイルコピーを監視・制限したい。使用すべき機能はどれか。",
+  en:"Which capability monitors and restricts copying sensitive files to USB drives?",
+  opts:["Exchange のメールフロー ルール","エンドポイント DLP（Endpoint DLP）","Compliance Manager","Teams メッセージングポリシー"],
+  a:[1],
+  exp:"エンドポイントDLPはWindows/macOSデバイス上の操作（USBコピー・印刷・クラウドアップロード等）を監視・制限する。デバイスのオンボーディングが前提。"},
+ {d:"D2", type:"single",
+  q:"監査（Audit）Standard と Audit Premium の違いとして正しいものはどれか。",
+  en:"Which statement correctly contrasts Audit (Standard) and Audit (Premium)?",
+  opts:["Standardの既定保持期間は180日、Premiumは1年（最長10年まで延長可）でインテリジェント調査機能が追加される","Standardは3日のみ保持","Premiumは監査を無効化する機能","両者は同一"],
+  a:[0],
+  exp:"Audit Standard＝既定180日保持。Premium（E5等）＝1年保持（オプションで最長10年）＋高付加価値ログ・調査ツール。保持期間の対比が頻出。"},
+ {d:"D2", type:"single",
+  q:"「誰が Copilot にどんな操作（プロンプト実行）をしたか」をコンプライアンス調査のために検索したい。使用すべき機能はどれか。",
+  en:"How can you search which users performed Copilot interactions?",
+  opts:["Purview の監査（Audit）検索で Copilot 操作（インタラクション）のアクティビティを検索する","サービス正常性ダッシュボード","Teams 管理センターの通話品質","Secure Score"],
+  a:[0],
+  exp:"Copilotの操作は監査ログに記録され、Purviewの監査検索でCopilotインタラクションのレコードを検索できる。会話内容自体の調査はeDiscoveryも組み合わせる。"},
+ {d:"D2", type:"single",
+  q:"訴訟に備え、退職予定者のメールボックスと OneDrive の内容を、本人が削除しても保全されるようにしたい。使用すべき機能はどれか。",
+  en:"Which capability preserves a user's mailbox and OneDrive content even if items are deleted?",
+  opts:["eDiscovery のホールド（訴訟ホールド/保留）","ごみ箱の定期確認","共有リンクの無効化","DLP ポリシーヒント"],
+  a:[0],
+  exp:"eDiscoveryケースのホールド（または訴訟ホールド）を適用すると、削除・改変されてもデータが保全領域に維持される。保持ポリシーとの違い（訴訟目的・ケース単位）も意識する。"},
+ {d:"D2", type:"single",
+  q:"「経理部」のユーザーにのみ 7 年保持を自動適用し、部署異動にも自動追従させたい。保持ポリシーの適用範囲として使用すべきものはどれか。",
+  en:"Which scope auto-applies retention to Finance users and follows department changes?",
+  opts:["静的スコープで全社に適用","アダプティブスコープ（属性ベースで対象を動的に決定）","手動でユーザーを毎月追加","保持は部署単位にできない"],
+  a:[1],
+  exp:"アダプティブスコープはユーザー/サイト等の属性（部署など）でクエリ的に対象を動的決定し、異動にも自動追従する。静的スコープは指定時点の場所固定。"},
+ {d:"D2", type:"single",
+  q:"法規制により「一度分類したら、管理者でも削除・改変できない」文書管理が求められる。適用すべきものはどれか。",
+  en:"Which capability marks content so it cannot be modified or deleted, even by admins?",
+  opts:["通常の保持ラベル","規制記録（regulatory record）としてマークするレコード管理","秘密度ラベルの透かし","ポリシーヒント"],
+  a:[1],
+  exp:"レコード管理で規制記録として宣言すると、ロック解除・削除・改変が管理者でも不可となる（最も厳格）。通常レコード→規制記録の段階で制約が強まる。"},
+ {d:"D2", type:"yn",
+  q:"Microsoft 365 の暗号化について、各記述が正しいか判定せよ。",
+  en:"For each statement about encryption, select Yes or No.",
+  sts:[
+    {s:"保存データ（at rest）は BitLocker やサービスレベルの暗号化で保護される", a:true},
+    {s:"転送中データ（in transit）は TLS で保護される", a:true},
+    {s:"Customer Key を使うと、暗号化キーの層に顧客管理のキーを追加できる", a:true}
+  ],
+  exp:"保存時＝BitLocker＋サービス暗号化、転送時＝TLS。Customer Keyは顧客が管理するルートキーを暗号化階層に追加する（E5系）。すべて正しい。"},
+ {d:"D2", type:"single",
+  q:"Microsoft のエンジニアがサポート対応で顧客データにアクセスする必要が生じた際、顧客側の明示的な承認を必須にする機能はどれか。",
+  en:"Which feature requires customer approval before Microsoft engineers access customer data?",
+  opts:["Customer Lockbox","Customer Key","Information Barriers","Safe Links"],
+  a:[0],
+  exp:"Customer Lockboxはサポート作業でのMicrosoftエンジニアによるデータアクセスに顧客承認ワークフローを必須化する。Customer Key（暗号鍵）と名前が似るため混同注意。"},
+ {d:"D2", type:"single",
+  q:"投資銀行部門とリサーチ部門の間で、利益相反防止のために Teams チャット・通話・ファイル共有を組織的に遮断したい。使用すべき機能はどれか。",
+  en:"Which capability prevents communication between two internal departments?",
+  opts:["Information Barriers（情報バリア）","ゲストアクセスの無効化","保持ポリシー","Endpoint DLP"],
+  a:[0],
+  exp:"Information Barriersはセグメント間の通信・コラボレーション（チャット/通話/共有）をポリシーで遮断する。金融の利益相反対策が典型シナリオ。"},
+ {d:"D2", type:"single",
+  q:"Microsoft 365 Copilot の応答で Web（Bing）検索由来のコンテンツを使わせたくない。管理者が取るべき対応はどれか。",
+  en:"How can admins prevent Copilot from using web content in responses?",
+  opts:["Copilot の Web 検索（Webコンテンツ参照）を管理センターの設定/ポリシーで無効化する","インターネット全体を遮断する","Copilot ライセンスを剥奪するしかない","不可能である"],
+  a:[0],
+  exp:"CopilotのWebグラウンディング（Web検索由来コンテンツの利用）は管理者がポリシー/Copilot設定で組織・グループ単位に無効化できる。プライバシー統制の定番論点。"},
+ {d:"D2", type:"single",
+  q:"Microsoft 365 Copilot の応答品質を支える「セマンティックインデックス」の説明として正しいものはどれか。",
+  en:"What does the semantic index do?",
+  opts:["組織データの意味ベースの索引を作成し、キーワード一致でなく意図に合う関連コンテンツを Graph から見つけやすくする","全データを外部に複製する","LLM のパラメーターを再学習する","メールの暗号化を行う"],
+  a:[0],
+  exp:"セマンティックインデックスはユーザー/テナントのデータに対する意味的（ベクトル的）索引で、Graphと連動してグラウンディングの検索品質を高める。学習でも複製でもない点が重要。"},
+ {d:"D2", type:"single",
+  q:"追加費用なしの Microsoft 365 Copilot Chat における「企業データ保護（EDP: Enterprise Data Protection）」の意味として正しいものはどれか。",
+  en:"What does enterprise data protection (EDP) in Copilot Chat mean?",
+  opts:["プロンプトと応答が組織の契約条件（DPA等）で保護され、基盤モデルの学習に使用されない","チャット内容が公開される","EDPは有償版のみの概念である","Web検索が禁止される"],
+  a:[0],
+  exp:"EDP＝Entra IDサインインで利用するCopilot Chatのプロンプト/応答が企業契約（GDPR・DPA・EU Data Boundary等）の保護下にあり、モデル学習に使われないこと。有償版・Chat共通の保護基盤。"},
+ {d:"D2", type:"yn",
+  q:"DSPM for AI（Data Security Posture Management for AI）について、各記述が正しいか判定せよ。",
+  en:"For each statement about DSPM for AI, select Yes or No.",
+  sts:[
+    {s:"Copilot だけでなく、サードパーティの生成 AI サイトの利用状況も可視化できる", a:true},
+    {s:"プロンプトに機密情報（SIT一致）が含まれた操作をレポートで確認できる", a:true},
+    {s:"推奨ポリシー（DLP等）の展開には必ず数週間の手作業が必要である", a:false}
+  ],
+  exp:"DSPM for AIはCopilot＋サードパーティAIの利用とリスク（プロンプト内の機密情報等）を可視化し、推奨事項からワンクリックでポリシーを展開できる。"},
+
+ // ---------- ドメイン3 (11問) ----------
+ {d:"D3", type:"single",
+  q:"「宣言型エージェント（declarative agent）」と「カスタムエンジンエージェント」の違いとして正しいものはどれか。",
+  en:"Which statement correctly contrasts declarative agents and custom engine agents?",
+  opts:["宣言型は Copilot の基盤（モデル・オーケストレーター）を利用し指示・知識・アクションを宣言する。カスタムエンジンは独自のモデルやオーケストレーションを持ち込める","宣言型は必ずコードが必要","カスタムエンジンは知識を持てない","両者は同一"],
+  a:[0],
+  exp:"宣言型＝M365 Copilotの基盤に相乗り（軽量・統制容易）。カスタムエンジン＝独自モデル/オーケストレーション（Foundry等で構築、柔軟だが構築負荷大）。エージェント種別の対比が頻出。"},
+ {d:"D3", type:"single",
+  q:"エージェントビルダー（Copilot Chat の agent builder）では実現できず、Copilot Studio（フル版）が必要になる要件はどれか。",
+  en:"Which requirement exceeds agent builder capabilities and requires full Copilot Studio?",
+  opts:["名前と指示（instructions）の設定","SharePoint サイトを知識として追加","承認付きのエージェントフローや多段のトピック分岐・外部API連携","エージェントのアイコン変更"],
+  a:[2],
+  exp:"エージェントビルダーは指示＋知識中心の軽量作成ツール。フロー・トピック制御・カスタムコネクタ/API・多チャネル公開などの高度要件はCopilot Studioの領域。境界の判断が頻出想定。"},
+ {d:"D3", type:"single",
+  q:"作成したエージェントを、組織全体には公開せず特定の同僚数名にだけ使わせたい。適切な方法はどれか。",
+  en:"How do you make an agent available to only a few specific users?",
+  opts:["組織全体に展開して口頭で周知する","エージェントの共有機能で対象ユーザーを指定して共有する","テナントを分割する","管理者に全社ブロックを依頼する"],
+  a:[1],
+  exp:"エージェントは特定ユーザーへの共有が可能（利用のみ/編集の権限区分）。組織全体への展開は管理者承認フローを伴う別経路。共有スコープの選択が実務・試験双方の論点。"},
+ {d:"D3", type:"single",
+  q:"問題のあるエージェントが見つかった。管理者が組織内でのそのエージェントの利用を停止する場所として適切なものはどれか。",
+  en:"Where can an admin block a problematic agent for the organization?",
+  opts:["Microsoft 365 管理センターの統合アプリ／エージェント管理でブロック（無効化）する","ユーザー各自にアンインストールを依頼する","Exchange のメールフロー ルール","SharePoint のごみ箱"],
+  a:[0],
+  exp:"M365管理センターの統合アプリ（エージェント管理）でエージェントのブロック/無効化・削除が可能。展開（承認）と停止（ブロック）が同じ管理面にあることを押さえる。"},
+ {d:"D3", type:"single",
+  q:"購入済みの Microsoft 365 Copilot ライセンスをユーザーに有効化する基本手順として正しいものはどれか。",
+  en:"What is the basic procedure to enable Microsoft 365 Copilot for a user?",
+  opts:["ユーザーが自分で有効化スイッチを押す","M365 管理センターでライセンスをユーザー（またはグループ）に割り当てる","Azure portal で仮想マシンを作成する","Teams で申請メッセージを送る"],
+  a:[1],
+  exp:"Copilotの利用開始＝ライセンス割当（個別またはグループベース）。割当後、対象アプリにCopilot機能が表示される。前提となるM365基盤ライセンス（E3/E5等）も併せて確認。"},
+ {d:"D3", type:"single",
+  q:"Microsoft 365 管理センターに用意されている「Copilot」設定ページ（Copilot コントロール）でできることとして最も適切なものはどれか。",
+  en:"What can admins manage from the Copilot page in the Microsoft 365 admin center?",
+  opts:["Copilot 関連の設定（Web検索の許可などのデータアクセス設定）や展開状況・エージェント関連設定の一元管理","メールボックスの容量拡張","Windows Update の配信","Azure課金の締め処理"],
+  a:[0],
+  exp:"M365管理センターのCopilotページはCopilotの設定（Webグラウンディング許可等）・正常性・使用状況・エージェント統制への入口を集約する管理ハブ。"},
+ {d:"D3", type:"single",
+  q:"「先月、何人のユーザーが Word で Copilot を使ったか」を確認したい管理者が見るべきものはどれか。",
+  en:"Where should an admin check how many users used Copilot in Word last month?",
+  opts:["M365 管理センターの使用状況レポート（Microsoft 365 Copilot 使用状況）","サービス正常性","Entra の監査ログ","Purview の Data Explorer"],
+  a:[0],
+  exp:"アプリ別のCopilotアクティブユーザー等は管理センターの使用状況レポートで確認。経営向けの定着・影響分析はCopilotダッシュボード（Viva Insights）という役割分担。"},
+ {d:"D3", type:"yn",
+  q:"エージェントのライフサイクル管理について、各記述が正しいか判定せよ。",
+  en:"For each statement about agent lifecycle management, select Yes or No.",
+  sts:[
+    {s:"管理者は組織内のエージェントの一覧（インベントリ）を確認できる", a:true},
+    {s:"使われていないエージェントの特定と無効化（棚卸し）はライフサイクル管理に含まれる", a:true},
+    {s:"一度展開したエージェントは削除も無効化もできない", a:false}
+  ],
+  exp:"エージェント管理には在庫把握（インベントリ）→利用状況確認→未使用の無効化/削除という棚卸しサイクルが含まれる。展開後もブロック・削除は可能。"},
+ {d:"D3", type:"single",
+  q:"過剰共有の是正が完了するまでの暫定対策として、組織全体の検索と Copilot の参照対象を、レビュー済みの一部サイト（許可リスト）に制限したい。使用すべき機能はどれか。",
+  en:"Which interim control restricts org-wide search and Copilot to an allowed list of sites?",
+  opts:["Restricted SharePoint Search（制限付きSharePoint検索）","サイトの削除","全ユーザーの Copilot ライセンス剥奪","メッセージセンター"],
+  a:[0],
+  exp:"Restricted SharePoint Search は許可リスト（最大100サイト等）以外を組織全体検索・Copilot参照から除外する暫定策。恒久策はDAG/RAC/RCD等での過剰共有是正。RCD（サイト単位の発見制限）との違いに注意。"},
+ {d:"D3", type:"single",
+  q:"Teams 会議で Copilot に「会議の要約や決定事項の整理」をさせるための前提条件として正しいものはどれか。",
+  en:"What is required for Copilot to summarize a Teams meeting?",
+  opts:["会議のトランスクリプション（文字起こし）または録画が有効になっていること","参加者全員が管理者であること","会議が10分未満であること","Exchange Online を無効化すること"],
+  a:[0],
+  exp:"会議中/後のCopilotはトランスクリプト（または録画）を基に動作する。組織/会議ポリシーで文字起こしが無効だと会議Copilotは利用できない。"},
+ {d:"D3", type:"single",
+  q:"M365 Copilot から社外 SaaS（例：Confluence）のデータを検索・参照できるようにする拡張方法として適切なものはどれか。",
+  en:"Which extensibility option makes external SaaS data searchable by Copilot?",
+  opts:["Copilotコネクタ（Graphコネクタ）でデータを取り込みセマンティックインデックスの対象にする","メールで毎日データを転送する","ユーザーごとにCSVをアップロードする","Copilotの応答言語を変更する"],
+  a:[0],
+  exp:"外部データの「検索・知識化」はCopilotコネクタが正答。操作（書き込み等）が必要な場合はエージェント＋コネクタ/API（アクション）という拡張区分も覚えておく。"}
+];
+
+const QUESTIONS = [
+  {day:"第1回", list:DAY1, mount:"quiz-day1"},
+  {day:"第2回", list:DAY2, mount:"quiz-day2"}
+];
+
+// ======== 描画（複数回セットに対応：通し番号で一意化） ========
+let GIDX = 0;
+const ALL = [];
+QUESTIONS.forEach(set=>{
+  const root = document.getElementById(set.mount);
+  set.list.forEach(qd=>{
+    const g = GIDX++;
+    ALL.push(qd);
+    const div = document.createElement("div");
+    div.className = "q"; div.dataset.idx = g;
+    const domName = {D1:"ドメイン1：M365基礎", D2:"ドメイン2：データ保護", D3:"ドメイン3：Copilot/エージェント管理"}[qd.d];
+    const typName = {single:"択一", multi:"複数選択", yn:"はい/いいえ"}[qd.type];
+    let body = `<div class="qhead"><span class="dom">${domName}</span><span class="typ">${typName}</span>問${g+1}<span class="mark o">〇</span><span class="mark x">✕</span></div>
+      <div class="stem">${qd.q}<span class="en">EN: ${qd.en}</span></div>`;
+    if(qd.type==="yn"){
+      body += qd.sts.map((st,j)=>`
+        <div class="ynrow"><span class="st">${st.s}</span>
+          <label><input type="radio" name="q${g}_${j}" value="1">はい</label>
+          <label><input type="radio" name="q${g}_${j}" value="0">いいえ</label>
+        </div>`).join("");
+    }else{
+      const t = qd.type==="multi" ? "checkbox" : "radio";
+      body += `<div class="opts">` + qd.opts.map((o,j)=>`
+        <label><input type="${t}" name="q${g}" value="${j}">${String.fromCharCode(65+j)}. ${o}</label>`).join("") + `</div>`;
+    }
+    body += `<div class="exp" id="exp${g}"><span class="ans">正解と解説：</span><span id="expans${g}"></span> ${qd.exp}</div>`;
+    div.innerHTML = body;
+    root.appendChild(div);
+  });
+});
+
+// ======== 採点（全収録回を一括採点） ========
+function grade(){
+  let correct = 0, answered = 0;
+  ALL.forEach((qd,g)=>{
+    const div = document.querySelector(`.q[data-idx="${g}"]`);
+    let ok = false, any = false, ansText = "";
+    if(qd.type==="yn"){
+      ok = true; any = true;
+      qd.sts.forEach((st,j)=>{
+        const sel = document.querySelector(`input[name="q${g}_${j}"]:checked`);
+        if(!sel){ any = false; ok = false; return; }
+        if((sel.value==="1") !== st.a) ok = false;
+      });
+      ansText = qd.sts.map(st=>(st.a?"はい":"いいえ")).join(" / ");
+    }else{
+      const sels = [...document.querySelectorAll(`input[name="q${g}"]:checked`)].map(x=>+x.value).sort((a,b)=>a-b);
+      any = sels.length>0;
+      ok = any && JSON.stringify(sels)===JSON.stringify([...qd.a].sort((a,b)=>a-b));
+      ansText = qd.a.map(x=>String.fromCharCode(65+x)).join(", ");
+    }
+    if(any) answered++;
+    if(ok) correct++;
+    div.classList.remove("correct","wrong");
+    div.classList.add(ok?"correct":"wrong");
+    document.getElementById("exp"+g).style.display="block";
+    document.getElementById("expans"+g).textContent = "【"+ansText+"】";
+  });
+  const pct = Math.round(correct/ALL.length*100);
+  const pass = pct>=70 ? "🎉 合格ライン到達（70%以上）" : "▲ 合格ラインまであと"+(70-pct)+"pt";
+  document.getElementById("scorebox").innerHTML =
+    `結果：<b>${correct} / ${ALL.length} 問正解（${pct}%）</b>｜回答済 ${answered}問｜${pass}`;
+  document.querySelector(".q.wrong")?.scrollIntoView({behavior:"smooth", block:"center"});
+}
+</script>
+</body>
+</html>

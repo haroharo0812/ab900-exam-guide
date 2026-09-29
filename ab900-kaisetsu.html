@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB-900 解説編｜Microsoft 365 Copilot and Agent Administration Fundamentals 合格ガイド</title>
+<style>
+  :root{
+    --navy:#1a2b4a; --blue:#0f6cbd; --lightblue:#eaf3fb; --border:#d5dde6;
+    --high:#c62828; --mid:#e65100; --low:#2e7d32;
+    --bg:#f7f9fb; --card:#ffffff; --text:#22303f; --muted:#5b6b7c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Yu Gothic UI","Meiryo",sans-serif; background:var(--bg); color:var(--text); line-height:1.75; font-size:15px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:24px 16px 80px;}
+  header.hero{background:linear-gradient(135deg,var(--navy),#274b7a); color:#fff; border-radius:12px; padding:34px 30px; margin-bottom:26px;}
+  header.hero h1{font-size:26px; margin-bottom:8px;}
+  header.hero .sub{opacity:.9; font-size:14px;}
+  header.hero .meta{margin-top:14px; font-size:12.5px; opacity:.85;}
+  nav.toc{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:26px;}
+  nav.toc h2{font-size:16px; color:var(--navy); margin-bottom:10px;}
+  nav.toc ol{padding-left:22px;}
+  nav.toc a{color:var(--blue); text-decoration:none;}
+  nav.toc a:hover{text-decoration:underline;}
+  section.dom{margin-bottom:36px;}
+  h2.domh{background:var(--navy); color:#fff; padding:12px 18px; border-radius:8px; font-size:19px; margin-bottom:6px;}
+  h2.domh .w{font-size:13px; background:#ffca28; color:#333; padding:2px 10px; border-radius:12px; margin-left:10px; vertical-align:middle;}
+  .domnote{font-size:13px; color:var(--muted); margin:6px 4px 16px;}
+  h3.sub{font-size:16.5px; color:var(--navy); border-left:5px solid var(--blue); padding:4px 12px; margin:26px 0 12px; background:var(--lightblue); border-radius:0 6px 6px 0;}
+  .topic{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:14px;}
+  .topic h4{font-size:15.5px; color:var(--navy); margin-bottom:8px;}
+  .lv{display:inline-block; font-size:11.5px; font-weight:bold; padding:2px 10px; border-radius:10px; color:#fff; margin-left:8px; vertical-align:middle;}
+  .lv.h{background:var(--high);} .lv.m{background:var(--mid);} .lv.l{background:var(--low);}
+  .en{font-size:12px; color:var(--muted); font-weight:normal;}
+  .topic p{margin-bottom:8px;}
+  .topic ul{padding-left:22px; margin-bottom:8px;}
+  .topic li{margin-bottom:4px;}
+  .keybox{background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:10px 14px; margin:10px 0; font-size:14px;}
+  .keybox b.t{color:#8d6e00;}
+  .links{font-size:13px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);}
+  .links a{color:var(--blue); text-decoration:none; margin-right:4px;}
+  .links a:hover{text-decoration:underline;}
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; background:#fff;}
+  th,td{border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top;}
+  th{background:var(--lightblue); color:var(--navy);}
+  .info{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:18px;}
+  .info h3{color:var(--navy); font-size:16px; margin-bottom:10px;}
+  .warn{background:#fdecea; border:1px solid #f5c6c0; border-radius:8px; padding:10px 14px; font-size:13.5px; margin:10px 0;}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; margin:8px 0 0;}
+  footer{margin-top:40px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); padding-top:14px;}
+  code{background:#eef2f6; padding:1px 6px; border-radius:4px; font-size:13px;}
+  @media (max-width:640px){ header.hero{padding:22px 18px;} h2.domh{font-size:16px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>AB-900 合格ガイド【解説編】</h1>
+  <div class="sub">Microsoft 365 Copilot and Agent Administration Fundamentals（Microsoft 365 認定：Copilot およびエージェント管理の基礎）</div>
+  <div class="meta">作成日：2026年7月26日｜準拠：公式 Study Guide「Skills measured as of July 22, 2026」（2026年7月22日改訂版・作成日時点の最新）<br>
+  本ファイルは解説専用です。演習問題は別ファイル「ab900-mondai.html」（毎回追加方式）を使用してください。</div>
+</header>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#exam-info">試験概要・受験情報（必読）</a></li>
+    <li><a href="#dom1">ドメイン1：Microsoft 365 サービスの中核機能とオブジェクトの識別（30–35%）</a></li>
+    <li><a href="#dom2">ドメイン2：Microsoft 365 と Copilot のデータ保護・ガバナンス（35–40%）</a></li>
+    <li><a href="#dom3">ドメイン3：Copilot とエージェントの基本管理タスク（25–30%）</a></li>
+    <li><a href="#resources">公式学習リソース</a></li>
+    <li><a href="#notes">情報源と信頼度に関する注記</a></li>
+  </ol>
+  <div class="legend">
+    <span><span class="lv h">出題可能性：高</span> ほぼ確実に問われる中核トピック</span>
+    <span><span class="lv m">中</span> 出題される可能性が十分あるトピック</span>
+    <span><span class="lv l">低</span> 周辺知識・出ても少数と想定</span>
+  </div>
+</nav>
+
+<!-- ============ 試験概要 ============ -->
+<section class="info" id="exam-info">
+  <h3>試験概要・受験情報</h3>
+  <table>
+    <tr><th style="width:30%">項目</th><th>内容</th></tr>
+    <tr><td>試験コード / 名称</td><td>AB-900: Microsoft 365 Copilot and Agent Administration Fundamentals</td></tr>
+    <tr><td>取得できる認定</td><td>Microsoft 365 Certified: Copilot and Agent Administration Fundamentals（Fundamentals＝初級レベル）</td></tr>
+    <tr><td>合格点</td><td>1000点満点中 <b>700点</b>（公式明記）</td></tr>
+    <tr><td>試験時間</td><td><b>45分</b>（公式明記。Fundamentals共通の形式）</td></tr>
+    <tr><td>問題数</td><td>公式非公表。サードパーティ情報では<b>40〜60問程度</b>とされる（未検証・目安）</td></tr>
+    <tr><td>提供言語</td><td><b>英語のみ</b>（2026年7月23日時点の公式ページ記載）。<span style="color:var(--high)">日本語未提供のため英語で受験する必要があります。</span>希望言語で提供されていない場合、<b>試験時間の30分延長を申請可能</b>（公式Study Guide記載）</td></tr>
+    <tr><td>受験方法</td><td>Pearson VUE（一般）／ Certiport（学生・教育者）。オンライン監督付き受験可</td></tr>
+    <tr><td>有効期限</td><td>Fundamentals認定は<b>失効しません</b>（年次更新が必要なのはAssociate/Expert/Specialty）</td></tr>
+    <tr><td>再受験</td><td>不合格の場合、初回は24時間後から再受験可能</td></tr>
+    <tr><td>出題対象</td><td>原則GA（一般提供）機能。広く使われているPreview機能も出題され得る（公式明記）</td></tr>
+  </table>
+  <div class="keybox"><b class="t">◆ 出題比率（公式）</b><br>
+    ①M365サービスの中核機能とオブジェクト <b>30–35%</b>／②データ保護とガバナンス <b>35–40%</b>（最大ドメイン）／③Copilotとエージェントの基本管理 <b>25–30%</b><br>
+    →「Purview＋Copilotのデータセキュリティ」が最重要領域。次いでM365基礎（MS-900相当）とEntra基礎（SC-900相当）が土台。
+  </div>
+  <div class="warn"><b>英語受験対策：</b>本ガイドでは主要用語に英語表記を併記しています。設問文は英語で出るため、機能名は英語名（例：sensitivity label、conditional access、pay-as-you-go）で覚えてください。</div>
+  <div class="links">🔗 公式：
+    <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noopener">AB-900 Study Guide</a>｜
+    <a href="https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/" target="_blank" rel="noopener">認定ページ</a>｜
+    <a href="https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/practice/assessment?assessment-type=practice&assessmentId=428463062&practice-assessment-type=certification" target="_blank" rel="noopener">公式練習アセスメント（無料）</a>｜
+    <a href="https://aka.ms/examdemo" target="_blank" rel="noopener">試験サンドボックス（画面体験デモ）</a>
+  </div>
+</section>
+
+<!-- ============ ドメイン1 ============ -->
+<section class="dom" id="dom1">
+<h2 class="domh">ドメイン1：Microsoft 365 サービスの中核機能とオブジェクトの識別<span class="w">30–35%</span></h2>
+<div class="domnote">MS-900（M365基礎）＋SC-900（セキュリティ基礎）の圧縮版に相当。管理センターごとに「何を」設定するのかの対応付けが頻出パターン。</div>
+
+<h3 class="sub">1-1. Microsoft 365 サービスの中核オブジェクト</h3>
+
+<div class="topic">
+  <h4>ライセンスの種類とユーザー/グループへの割り当て <span class="en">(license types / assignment)</span><span class="lv h">出題可能性：高</span></h4>
+  <p>ライセンス（例：Microsoft 365 E3/E5、Business Premium、Microsoft 365 Copilotアドオン）が割り当てられて初めて各サービス（Exchange Online、SharePoint、Teams、Copilot等）が利用可能になる、という基本構造の理解が問われます。</p>
+  <ul>
+    <li><b>直接割り当て</b>：Microsoft 365管理センター →「課金情報（Billing）」→「ライセンス」からユーザー個別に割当。</li>
+    <li><b>グループベースライセンス</b>：Microsoft Entra IDのグループにライセンスを紐付け、メンバーへ自動割当・自動剥奪。大規模展開の推奨方式。</li>
+    <li>ライセンス内の<b>サービスプラン単位で個別に有効/無効化</b>できる（例：E3のうちYammerだけ無効化）。</li>
+    <li>Copilotライセンスは<b>前提となるM365ライセンス（E3/E5/Business Standard/Premium等）が必要</b>なアドオン。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：「1000人に一括でライセンスを付与し、退職時に自動で外したい」→ グループベースライセンス（group-based licensing）が正答になる典型パターン。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/assign-licenses-to-users" target="_blank" rel="noopener">ユーザーへのライセンス割り当て</a>｜<a href="https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign" target="_blank" rel="noopener">グループベースライセンス</a></div>
+</div>
+
+<div class="topic">
+  <h4>Microsoft 365 管理センターの組織構成（ドメイン名・組織設定） <span class="en">(M365 admin center: domains, org settings)</span><span class="lv h">出題可能性：高</span></h4>
+  <p>Microsoft 365管理センター（admin.microsoft.com）は全体のハブ。「設定（Settings）」配下の<b>ドメイン（Domains）</b>と<b>組織設定（Org settings）</b>が明示的に出題範囲です。</p>
+  <ul>
+    <li><b>カスタムドメイン追加</b>：所有権確認に<b>TXTレコード</b>（またはMX）をDNSに追加 → 検証 → Exchange用MX/CNAME/SPF等を設定。</li>
+    <li><b>組織設定（Org settings）</b>：サービスごとの全社設定（例：Copilotの設定、Microsoft 365 Apps更新チャネル、カレンダー共有、セキュリティとプライバシー）。</li>
+    <li>初期ドメインは <code>contoso.onmicrosoft.com</code> 形式で削除不可。</li>
+    <li>Copilot関連の全社設定も管理センターの「設定」→「Copilot」（Copilot コントロールシステム）から行う点が新試験らしい論点。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-domain" target="_blank" rel="noopener">ドメインの追加</a>｜<a href="https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/admin-center-overview" target="_blank" rel="noopener">Microsoft 365管理センター概要</a></div>
+</div>
+
+<div class="topic">
+  <h4>Exchange 管理センターで構成するオブジェクト（メールボックス・配布グループ） <span class="en">(Exchange admin center: mailboxes, distribution groups)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>ユーザーメールボックス</b>：ライセンス必要。個人用。</li>
+    <li><b>共有メールボックス（shared mailbox）</b>：複数人で送受信（例：info@）。<b>50GBまでライセンス不要</b>。サインイン不可でアクセス許可で利用。</li>
+    <li><b>配布グループ（distribution group/list）</b>：メール一斉配信専用。ファイル共有等の機能なし。</li>
+    <li><b>メールが有効なセキュリティグループ</b>：配信＋アクセス許可付与の両用。</li>
+    <li><b>Microsoft 365グループ</b>：メール＋SharePointサイト＋Planner等が付属するコラボ用グループ（Teamsの土台）。</li>
+    <li>EACではその他にメールフロー（トランスポートルール）、迷惑メール対策等も管理。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：シナリオで「一斉送信だけしたい→配布グループ」「部署共通アドレスで返信もしたい→共有メールボックス」「共同作業スペースが必要→Microsoft 365グループ」の使い分けを問うのが定番。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/exchange/exchange-admin-center" target="_blank" rel="noopener">Exchange管理センター</a>｜<a href="https://learn.microsoft.com/en-us/microsoft-365/admin/email/about-shared-mailboxes" target="_blank" rel="noopener">共有メールボックス</a></div>
+</div>
+
+<div class="topic">
+  <h4>SharePoint 管理センターで構成するオブジェクト（サイト・ライブラリ・フォルダー） <span class="en">(SharePoint admin center: sites, libraries, folders)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>SharePoint管理センターで管理する単位はサイト（site）</b>：作成・削除・共有設定・ストレージ制限・管理者指定。</li>
+    <li><b>ドキュメントライブラリ・フォルダーはサイト内部のオブジェクト</b>で、サイト所有者/メンバーがサイト上で作成する（管理センターからではない）。</li>
+    <li>サイト種別：<b>チームサイト</b>（M365グループ接続・共同作業用）と<b>コミュニケーションサイト</b>（少数発信者→多数閲覧者の情報発信用）。</li>
+    <li>OneDriveの管理も同じSharePoint管理センターで実施。外部共有レベル（Anyone/新規および既存ゲスト/既存ゲスト/組織内のみ）は組織レベルとサイトレベルで制御。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：「管理者がSharePoint管理センターで作成できるのはどれか」→ サイト（ライブラリ/フォルダーは不正解）という階層理解を問う問題が想定されます。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/sharepoint/get-started-new-admin-center" target="_blank" rel="noopener">SharePoint管理センター</a>｜<a href="https://learn.microsoft.com/en-us/sharepoint/turn-external-sharing-on-or-off" target="_blank" rel="noopener">外部共有の制御</a></div>
+</div>
+
+<div class="topic">
+  <h4>SharePoint サイトのロールとアクセス許可 <span class="en">(SharePoint roles and permissions)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>サイト所有者（Owner）</b>＝フルコントロール：サイト設定・権限管理・メンバー管理。</li>
+    <li><b>サイトメンバー（Member）</b>＝編集：コンテンツの追加・編集・削除。</li>
+    <li><b>サイト訪問者（Visitor）</b>＝読み取り：閲覧のみ。</li>
+    <li>既定では権限はサイト→ライブラリ→フォルダー→アイテムへ<b>継承</b>。継承を切って個別権限（unique permissions）を設定可能だが、過剰共有・管理複雑化の原因になる。</li>
+    <li>「サイト管理者（site collection administrator）」はSharePoint管理センター側で指定する最上位権限。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：Copilotの回答可否は最終的に<b>ユーザーのSharePoint権限</b>で決まるため、このロール理解はドメイン2（過剰共有）にも直結します。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/sharepoint/modern-experience-sharing-permissions" target="_blank" rel="noopener">モダンSharePointの共有とアクセス許可</a></div>
+</div>
+
+<div class="topic">
+  <h4>Teams 管理センターで構成するオブジェクト（チーム・チャネル・ポリシー） <span class="en">(Teams admin center: teams, channels, policies)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>チーム</b>：Microsoft 365グループを基盤とし、作成するとSharePointサイト等が自動生成される。</li>
+    <li><b>チャネル</b>：標準（全員）／<b>プライベート</b>（一部メンバーのみ・専用SharePointサイトが別に作られる）／<b>共有</b>（組織外含む他チームと共有可）。</li>
+    <li><b>ポリシー</b>：メッセージングポリシー、会議ポリシー、アプリのアクセス許可ポリシー等を<b>ユーザー/グループ単位で割当</b>。Teamsのエージェント/アプリの利用可否も「アプリのアクセス許可ポリシー」「アプリのセットアップポリシー」で制御。</li>
+    <li>ポリシーの優先順位：ユーザー個別割当 &gt; グループ割当 &gt; 組織全体(Global/Org-wide default)。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoftteams/manage-teams-in-modern-portal" target="_blank" rel="noopener">Teams管理センターでのチーム管理</a>｜<a href="https://learn.microsoft.com/en-us/microsoftteams/teams-policies" target="_blank" rel="noopener">Teamsポリシー</a></div>
+</div>
+
+<h3 class="sub">1-2. Microsoft 365 のセキュリティ原則</h3>
+
+<div class="topic">
+  <h4>ゼロトラストの中核原則 <span class="en">(Zero Trust principles)</span><span class="lv h">出題可能性：高</span></h4>
+  <p>暗記必須の3原則。SC-900でも定番で、AB-900でも「Copilot時代のセキュリティ前提」として問われます。</p>
+  <ul>
+    <li><b>明示的に検証する（Verify explicitly）</b>：ID・場所・デバイス正常性等すべてのシグナルで常に認証・認可。</li>
+    <li><b>最小特権アクセス（Use least privilege access）</b>：JIT/JEA、必要最小限の権限のみ付与。</li>
+    <li><b>侵害を想定する（Assume breach）</b>：侵害前提でセグメント化・暗号化・検知・対応を設計。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview" target="_blank" rel="noopener">ゼロトラスト概要</a></div>
+</div>
+
+<div class="topic">
+  <h4>認証と認可の理解 <span class="en">(authentication vs authorization)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>認証（Authentication／AuthN）</b>＝「あなたは誰か」を確認するプロセス（パスワード、MFA等）。</li>
+    <li><b>認可（Authorization／AuthZ）</b>＝「何にアクセスできるか」を決定するプロセス（ロール、アクセス許可）。</li>
+    <li>M365ではEntra IDが認証を担い、各サービスのロール/権限が認可を担う。条件付きアクセスは認証後・認可時に適用される制御。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization" target="_blank" rel="noopener">認証と認可</a></div>
+</div>
+
+<div class="topic">
+  <h4>認証方法の理解 <span class="en">(authentication methods)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>パスワード＋MFA</b>：SMS/音声（弱い）＜ Microsoft Authenticatorプッシュ・番号一致 ＜ <b>FIDO2セキュリティキー／パスキー・Windows Hello for Business（フィッシング耐性あり＝最強）</b>。</li>
+    <li><b>パスワードレス</b>：Authenticator、FIDO2、Windows Hello。</li>
+    <li><b>セルフサービスパスワードリセット（SSPR）</b>：ユーザー自身でパスワード再設定。</li>
+    <li>MFAは「知識（パスワード）・所持（スマホ/キー）・生体（指紋等）」のうち2要素以上。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods" target="_blank" rel="noopener">Entra認証方法</a></div>
+</div>
+
+<div class="topic">
+  <h4>脅威保護と脅威インテリジェンス <span class="en">(threat protection and intelligence)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li>Microsoftは毎日数十兆のシグナルを収集・分析し、脅威インテリジェンス（Microsoft Threat Intelligence）として各Defender製品に反映。</li>
+    <li>多層防御（Defense in depth）：物理→ID→境界→ネットワーク→コンピューティング→アプリ→データの層で防御。</li>
+    <li>EOP（Exchange Online Protection）は全テナント標準のメール保護。Defender for Office 365は安全なリンク/安全な添付ファイル等で強化。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/defender-office-365/eop-about" target="_blank" rel="noopener">EOP</a>｜<a href="https://learn.microsoft.com/en-us/unified-secops-platform/" target="_blank" rel="noopener">Microsoft統合SecOps</a></div>
+</div>
+
+<div class="topic">
+  <h4>Microsoft Defender XDR の機能 <span class="en">(Microsoft Defender XDR)</span><span class="lv h">出題可能性：高</span></h4>
+  <p>M365ワークロード横断の検出と対応（XDR）スイート。構成製品の役割対応付けが頻出。</p>
+  <table>
+    <tr><th>製品</th><th>保護対象</th></tr>
+    <tr><td>Microsoft Defender for Office 365</td><td>メール・コラボ（フィッシング、安全なリンク/添付）</td></tr>
+    <tr><td>Microsoft Defender for Endpoint</td><td>デバイス（EDR、脆弱性管理）</td></tr>
+    <tr><td>Microsoft Defender for Identity</td><td>オンプレAD由来のID脅威（横展開検知）</td></tr>
+    <tr><td>Microsoft Defender for Cloud Apps</td><td>SaaSアプリ（CASB、シャドーIT検出、アプリガバナンス）</td></tr>
+  </table>
+  <ul>
+    <li>ポータルは <b>Microsoft Defender ポータル（security.microsoft.com）</b>。インシデントに自動で相関付け（アラート→インシデント統合）。</li>
+    <li>自動調査と修復（AIR）、Advanced Hunting（KQL）も特徴。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender" target="_blank" rel="noopener">Defender XDR概要</a></div>
+</div>
+
+<h3 class="sub">1-3. Microsoft 365 の中核セキュリティ機能</h3>
+
+<div class="topic">
+  <h4>Microsoft Entra ID の機能 <span class="en">(Microsoft Entra ID)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>クラウドベースのID・アクセス管理（IAM）サービス（旧称 Azure AD）。M365全サービスの認証基盤。</li>
+    <li>主要オブジェクト：ユーザー（クラウド/同期/ゲスト）、グループ（セキュリティ/Microsoft 365）、デバイス、アプリケーション。</li>
+    <li>主要機能：MFA、条件付きアクセス、SSO、Identity Protection、PIM、アクセスレビュー、ハイブリッドID（Entra Connect同期）。</li>
+    <li>エディション：Free／P1（条件付きアクセス等）／P2（Identity Protection、PIM）。<b>PIMとリスクベース条件付きアクセスはP2</b>。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/fundamentals/whatis" target="_blank" rel="noopener">Entra IDとは</a></div>
+</div>
+
+<div class="topic">
+  <h4>条件付きアクセスポリシー <span class="en">(conditional access)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>「<b>シグナル（誰が・どこから・どのデバイス/アプリ・リスク）を評価し、判定（許可/ブロック/条件付き許可）を下す</b>」if-then型のポリシーエンジン。</li>
+    <li>付与制御（Grant controls）：MFA要求、準拠デバイス要求、ハイブリッド参加要求、利用規約同意など。</li>
+    <li>セッション制御：アプリの強制制限、サインイン頻度など。</li>
+    <li>「レポート専用モード（Report-only）」で影響を事前評価できる。除外（break-glassアカウント）設定がベストプラクティス。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：「社外からのアクセス時のみMFAを要求したい」→条件付きアクセス、が定番。ライセンスは<b>Entra ID P1以上</b>。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview" target="_blank" rel="noopener">条件付きアクセス概要</a></div>
+</div>
+
+<div class="topic">
+  <h4>SSO の目的と利点 <span class="en">(single sign-on)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>1回のサインインで複数アプリ（M365、SaaS、オンプレ）にアクセス。<b>利点：ユーザー利便性向上、パスワード疲れ・使い回しの削減、IT管理負荷の低減、一元的な制御（無効化も一括）</b>。</li>
+    <li>方式：SAML/OpenID Connect（フェデレーション）、パスワードベース等。Entra IDのエンタープライズアプリとして構成。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on" target="_blank" rel="noopener">SSOとは</a></div>
+</div>
+
+<div class="topic">
+  <h4>組織で使う適切なセキュリティオブジェクト（ユーザーとグループ） <span class="en">(users and groups)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li><b>セキュリティグループ</b>：リソースへのアクセス許可付与・ポリシー適用用。</li>
+    <li><b>Microsoft 365グループ</b>：コラボレーション用（メールボックス・サイト付き）。</li>
+    <li><b>動的グループ（dynamic membership）</b>：属性ルール（例：department -eq "Sales"）で自動メンバー管理（P1必要）。</li>
+    <li>ゲストユーザー（B2B）：外部コラボレーション用。既定で招待可能（制御可）。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups" target="_blank" rel="noopener">Entraのグループ</a></div>
+</div>
+
+<div class="topic">
+  <h4>サインイン問題のトラブルシューティング（MFA・条件付きアクセス・リスクサインイン） <span class="en">(troubleshoot sign-in issues)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>第一の調査ツールは <b>Entraの「サインインログ（Sign-in logs)」</b>：失敗理由、適用された条件付きアクセスポリシー、MFA結果を確認できる。</li>
+    <li><b>リスクサインイン</b>はEntra ID Protectionの「Risky sign-ins」レポートで確認（匿名IP、通常と異なる移動、漏えい資格情報など）。ブロックされたユーザーは調査後「ユーザーリスクの無視/パスワードリセット」等で解消。</li>
+    <li>MFAでロックアウトされたユーザー→認証方法の再登録要求（Require re-register MFA）。</li>
+    <li>条件付きアクセスの「What If」ツールでポリシー適用結果をシミュレーション可能。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins" target="_blank" rel="noopener">サインインログ</a>｜<a href="https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection" target="_blank" rel="noopener">Entra ID Protection</a></div>
+</div>
+
+<div class="topic">
+  <h4>Identity Secure Score の解釈 <span class="en">(Identity Secure Score)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li>テナントのID構成のセキュリティ度を<b>スコア（%）</b>で示し、<b>改善アクション（例：MFA有効化、レガシー認証ブロック）</b>を推奨する機能。Entra管理センターで確認。</li>
+    <li>スコアは業界・同規模組織との比較も可能。改善アクションを実施するとスコアが上がる、という因果の理解が問われる。</li>
+    <li>Microsoft Secure Score（Defenderポータル）のIDカテゴリと連動。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-identity-secure-score" target="_blank" rel="noopener">Identity Secure Score</a></div>
+</div>
+
+<div class="topic">
+  <h4>監査ログの確認（ユーザー・管理者アクティビティ） <span class="en">(audit logs)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>Microsoft Purview監査（Audit）</b>：M365全体のユーザー/管理者操作（ファイルアクセス、メール操作、管理設定変更、<b>Copilot操作（CopilotInteraction）</b>含む）を検索。Purviewポータルの「監査」で検索。</li>
+    <li><b>Entra監査ログ</b>：ディレクトリ変更（ユーザー作成、グループ変更、ロール割当等）に特化。</li>
+    <li>Audit (Standard)＝既定有効・保持180日／Audit (Premium)＝1年以上保持・高度なイベント（E5系）。</li>
+    <li>検索には閲覧専用監査ログ/監査ログロールが必要。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：「誰がこのファイルを削除したか調べたい」→Purview監査ログ検索。「誰がこのユーザーに管理者ロールを付与したか」→Entra監査ログ（Purview監査でも追跡可）。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/audit-search" target="_blank" rel="noopener">Purview監査ログ検索</a>｜<a href="https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs" target="_blank" rel="noopener">Entra監査ログ</a></div>
+</div>
+
+<div class="topic">
+  <h4>Privileged Identity Management（PIM）の役割 <span class="en">(PIM)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>管理者ロールを常時付与ではなく<b>ジャストインタイム（JIT）で時間制限付きに昇格</b>させる仕組み。<b>Entra ID P2</b>（またはEntra ID Governance）が必要。</li>
+    <li>キーワード：<b>Eligible（資格あり）→ Activate（アクティブ化）</b>、承認フロー、MFA要求、期限付き割当、アクセスレビュー、監査履歴。</li>
+    <li>目的＝<b>常設管理者（standing access）の削減</b>。ゼロトラストの最小特権の実装。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure" target="_blank" rel="noopener">PIMとは</a></div>
+</div>
+
+<div class="topic">
+  <h4>アプリの登録とエンタープライズアプリ <span class="en">(App registrations / Enterprise apps)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li><b>アプリの登録（App registration）</b>：自組織で<b>開発する</b>アプリをEntraに登録し、認証・API権限（Microsoft Graph等）を構成。アプリケーションオブジェクトを作る。</li>
+    <li><b>エンタープライズアプリケーション（Enterprise application）</b>：テナント内での<b>利用インスタンス（サービスプリンシパル）</b>。SaaSアプリのSSO設定、ユーザー割当、同意管理はこちら。</li>
+    <li>ユーザー同意（consent）と管理者同意：アプリがGraph権限を要求した際の許可フロー。Copilot用エージェント/プラグインの権限管理でも登場する概念。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals" target="_blank" rel="noopener">アプリオブジェクトとサービスプリンシパル</a></div>
+</div>
+</section>
+
+<!-- ============ ドメイン2 ============ -->
+<section class="dom" id="dom2">
+<h2 class="domh">ドメイン2：Microsoft 365 と Copilot のデータ保護・ガバナンス<span class="w">35–40%（最大）</span></h2>
+<div class="domnote">最重要ドメイン。Purviewの各ソリューションの「名前→目的」対応付けと、Copilotの権限モデル（ユーザー権限の範囲でのみ回答）が二大柱。</div>
+
+<h3 class="sub">2-1. Microsoft Purview の理解</h3>
+
+<div class="topic">
+  <h4>Purview 主要ソリューションの機能対応 <span class="en">(Purview solutions)</span><span class="lv h">出題可能性：高（最頻出級）</span></h4>
+  <p>Study Guideに列挙された6ソリューションの役割を確実に区別できることが合否を分けます。</p>
+  <table>
+    <tr><th>ソリューション</th><th>目的（一言で）</th><th>典型シナリオ</th></tr>
+    <tr><td><b>Information Protection</b>（情報保護）</td><td>秘密度ラベルでデータを分類・暗号化・保護</td><td>「社外秘」ラベルで暗号化と透かし</td></tr>
+    <tr><td><b>Data Loss Prevention（DLP）</b></td><td>機密情報の漏えい（送信・共有・貼り付け）を防止</td><td>マイナンバー入りメールの社外送信をブロック</td></tr>
+    <tr><td><b>Insider Risk Management（IRM）</b></td><td>内部関係者の危険行動（持出し・退職前ダウンロード等）をリスクスコア化して検出</td><td>退職予定者の大量ダウンロード検知</td></tr>
+    <tr><td><b>Communication Compliance</b></td><td>メール/Teams等のメッセージから規程違反（ハラスメント・機密共有・脅迫等）を検出</td><td>Teamsの不適切発言の検出とレビュー</td></tr>
+    <tr><td><b>DSPM for AI</b>（AI用データセキュリティ態勢管理）</td><td>Copilot等のAI利用を可視化し、プロンプト/応答内の機微情報リスクを検出、推奨事項を提示</td><td>Copilotへの機密情報入力の監視・ポリシー化</td></tr>
+    <tr><td><b>Data Lifecycle Management（DLM）</b></td><td>保持ポリシー/保持ラベルでデータの保持・削除を管理</td><td>メールを7年保持後自動削除</td></tr>
+  </table>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/information-protection" target="_blank" rel="noopener">Information Protection</a>｜<a href="https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp" target="_blank" rel="noopener">DLP</a>｜<a href="https://learn.microsoft.com/en-us/purview/insider-risk-management" target="_blank" rel="noopener">IRM</a>｜<a href="https://learn.microsoft.com/en-us/purview/communication-compliance" target="_blank" rel="noopener">Communication Compliance</a>｜<a href="https://learn.microsoft.com/en-us/purview/dspm-for-ai" target="_blank" rel="noopener">DSPM for AI</a>｜<a href="https://learn.microsoft.com/en-us/purview/data-lifecycle-management" target="_blank" rel="noopener">DLM</a></div>
+</div>
+
+<div class="topic">
+  <h4>秘密度ラベルのユースケース <span class="en">(sensitivity labels)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>ラベル（例：公開/社内限定/社外秘/極秘）を文書・メール・<b>サイト・チーム・会議</b>に適用し、<b>暗号化、アクセス制限、透かし/ヘッダーフッター、外部共有制限</b>を自動適用。</li>
+    <li>ラベルは<b>コンテンツに埋め込まれて持ち運ばれる</b>（ファイルが移動しても保護が追従）。</li>
+    <li>自動ラベル付け（機密情報検出時に自動適用）はE5系機能。</li>
+    <li><b>Copilotとの関係</b>：Copilotはラベルの暗号化権限を尊重し、応答に参照元の<b>最上位の秘密度ラベルを継承・表示</b>する。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/sensitivity-labels" target="_blank" rel="noopener">秘密度ラベル</a></div>
+</div>
+
+<div class="topic">
+  <h4>データ分類の理解 <span class="en">(data classification)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>機密情報の種類（Sensitive Information Types／SIT）</b>：クレジットカード番号、マイナンバー等をパターン（正規表現＋チェックサム＋近接キーワード）で検出する定義。組み込み300種以上＋カスタム作成可。</li>
+    <li><b>トレーニング可能な分類子（Trainable classifiers）</b>：サンプル学習でカテゴリ（履歴書、ソースコード、ハラスメント等）を判定。</li>
+    <li>分類結果はDLP・自動ラベル・保持・IRM・Communication Complianceの検出条件として横断利用される、という位置づけの理解が重要。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/data-classification-overview" target="_blank" rel="noopener">データ分類概要</a>｜<a href="https://learn.microsoft.com/en-us/purview/sit-sensitive-information-type-learn-about" target="_blank" rel="noopener">SIT</a></div>
+</div>
+
+<div class="topic">
+  <h4>保持（リテンション）の理解 <span class="en">(retention)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>保持ポリシー（retention policy）</b>：場所（Exchange/SharePoint/OneDrive/Teams）単位で一律に「保持する／保持後削除する／削除のみ」を適用。</li>
+    <li><b>保持ラベル（retention label）</b>：アイテム単位に適用（手動/自動）。レコード宣言（record）も可能。</li>
+    <li><b>競合の原則</b>：①保持は削除に優先 ②最長の保持期間が優先 ③明示的（ラベル）は暗黙的（ポリシー）に優先 ④最短の削除期間が優先。特に「<b>保持が削除に勝つ</b>」は頻出。</li>
+    <li>ユーザーが削除しても保持期間中は保持用の隠し場所（Recoverable Items／Preservation Hold Library）に残る。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/retention" target="_blank" rel="noopener">保持の概要</a></div>
+</div>
+
+<h3 class="sub">2-2. Copilot のデータセキュリティ上の意味合い</h3>
+
+<div class="topic">
+  <h4>Copilot のデータアクセスの仕組み <span class="en">(how Copilot accesses data)</span><span class="lv h">出題可能性：高（最重要）</span></h4>
+  <ul>
+    <li>Copilotは<b>サインインしているユーザー本人がアクセス許可を持つデータのみ</b>にアクセスできる（権限を超えた閲覧は不可）。これが本試験の最重要原則。</li>
+    <li>処理の流れ：プロンプト → <b>Microsoft Graphでグラウンディング（組織データで文脈補強）</b> → LLM（Azure OpenAI）処理 → 後処理（責任あるAIチェック等） → 応答。</li>
+    <li><b>プロンプトと応答はLLMの学習に使われない</b>。データはM365サービス境界内で処理され、テナント外に漏れない。保存時・転送時暗号化、EUデータ境界等のコミットメントを継承。</li>
+    <li>Copilotの対話履歴はユーザーのメールボックス（隠しフォルダー）に保存され、監査・eDiscovery・保持の対象になる。</li>
+  </ul>
+  <div class="keybox"><b class="t">◆ 試験ポイント</b>：「Copilotが権限のないファイルの内容を回答してしまう」という選択肢は誤り。「権限があるが本人が知らなかったファイルを表面化させる（＝過剰共有の顕在化）」が正しいリスク認識。</div>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Copilotのプライバシーとデータ保護</a>｜<a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview" target="_blank" rel="noopener">Copilot概要（アーキテクチャ）</a></div>
+</div>
+
+<div class="topic">
+  <h4>Microsoft Graph が Copilot の応答に与える影響 <span class="en">(Microsoft Graph grounding)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>Microsoft Graphは<b>ユーザー・メール・チャット・ファイル・会議・人間関係（誰とよく働くか）</b>等の組織データへの統一API。</li>
+    <li>Copilotはプロンプトを送る前にGraph（セマンティックインデックス含む）で関連データを取得し、<b>プロンプトに文脈として付加（グラウンディング）</b>する。これにより「自分の組織のデータに基づいた」応答になる。</li>
+    <li><b>セマンティックインデックス（semantic index）</b>：Graphデータの意味ベース索引。キーワード一致でなく意味的関連で検索精度を向上。</li>
+    <li>Graph経由のアクセスも<b>ユーザー権限で制約</b>される（前項の原則と一体）。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-architecture" target="_blank" rel="noopener">Copilotアーキテクチャ</a></div>
+</div>
+
+<div class="topic">
+  <h4>Copilot を保護する M365 / Purview / Defender の制御 <span class="en">(protections for Copilot)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>M365側</b>：SharePoint/OneDriveのアクセス許可、外部共有設定、制限付きアクセスがそのままCopilotの参照範囲を制御。</li>
+    <li><b>Purview側</b>：秘密度ラベルの暗号化（<b>EXTRACT権限がないコンテンツはCopilotが要約・参照に使用できない</b>）、DLP（Copilot向けDLP＝ラベル付きコンテンツをCopilot処理から除外）、監査（Copilot対話の記録）、保持（Copilot対話の保持/削除）、eDiscovery（対話の検索）、DSPM for AI。</li>
+    <li><b>Defender側</b>：Defender for Cloud Appsによる生成AIアプリの発見・制御、XDRによる脅威対応。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/ai-microsoft-purview" target="_blank" rel="noopener">PurviewによるAIのデータセキュリティ</a></div>
+</div>
+
+<div class="topic">
+  <h4>責任ある AI の原則 <span class="en">(responsible AI principles)</span><span class="lv h">出題可能性：高</span></h4>
+  <p>Microsoftの責任あるAI 6原則。暗記必須（AI-900と共通の定番）。</p>
+  <ul>
+    <li><b>公平性（Fairness）</b>：全ての人を公平に扱う。</li>
+    <li><b>信頼性と安全性（Reliability &amp; Safety)</b>：安全・確実に動作。</li>
+    <li><b>プライバシーとセキュリティ（Privacy &amp; Security）</b>：データの保護。</li>
+    <li><b>包括性（Inclusiveness）</b>：あらゆる人が恩恵を受けられる。</li>
+    <li><b>透明性（Transparency）</b>：AIの判断が理解可能（説明可能性）。</li>
+    <li><b>アカウンタビリティ（Accountability）</b>：AIに人が責任を持つ。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://www.microsoft.com/ai/responsible-ai" target="_blank" rel="noopener">Microsoft責任あるAI</a>｜<a href="https://learn.microsoft.com/en-us/training/modules/embrace-responsible-ai-principles-practices/" target="_blank" rel="noopener">Learnモジュール</a></div>
+</div>
+
+<h3 class="sub">2-3. データ保護・ガバナンスリスクの特定（ツール→用途の対応付け）</h3>
+
+<div class="topic">
+  <h4>Compliance Manager によるコンプライアンスリスクの特定 <span class="en">(Compliance Manager)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>規制・標準（GDPR、ISO 27001、NIST等）への準拠状況を<b>コンプライアンススコア</b>で可視化し、<b>改善アクション（improvement actions）</b>を提示。</li>
+    <li><b>評価（Assessments）</b>を規制テンプレートから作成。Microsoft側の実施項目と自組織側の実施項目に分かれてポイント加算。</li>
+    <li>「規制対応のギャップを知りたい」→Compliance Manager、が正答パターン。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/compliance-manager" target="_blank" rel="noopener">Compliance Manager</a></div>
+</div>
+
+<div class="topic">
+  <h4>Data Explorer（データエクスプローラー）による機密情報の特定 <span class="en">(Purview Data Explorer)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>分類済みデータ（SIT・ラベル・分類子でヒットしたアイテム）が<b>「どこに・何件」存在するかをドリルダウンして実データを確認</b>できるツール（旧称：Content explorer／コンテンツエクスプローラー）。</li>
+    <li>閲覧には専用ロール（Content Explorer List Viewer / Content Viewer）が必要という強い権限管理。</li>
+    <li>対になる<b>Activity explorer</b>（後述）＝「データに対する操作・行動」の追跡、Data Explorer＝「データの所在」の確認、という対比が頻出。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/data-classification-content-explorer" target="_blank" rel="noopener">Data Explorer（Content explorer）</a></div>
+</div>
+
+<div class="topic">
+  <h4>Insider Risk Management によるリスク特定 <span class="en">(identify risks with IRM)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>ポリシーテンプレート（データ窃取〔退職者〕、データ漏えい、セキュリティポリシー違反等）に基づき、シグナル（大量ダウンロード、USBコピー、退職届等）を相関して<b>リスクスコア付きアラート</b>を生成。</li>
+    <li><b>既定でユーザー名は仮名化（pseudonymization）</b>されプライバシー保護される点が特徴的な出題ポイント。</li>
+    <li>アラート→ケース化→調査（アクティビティタイムライン）→対応（通知/エスカレーション）の流れ。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/insider-risk-management" target="_blank" rel="noopener">IRM</a></div>
+</div>
+
+<div class="topic">
+  <h4>Purview DLP アラートの特定と対応 <span class="en">(DLP alerts)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>DLPポリシー（場所：Exchange/SharePoint/OneDrive/Teams/デバイス）に一致すると、<b>ポリシーヒント表示、ブロック、上書き（override）許可、アラート生成</b>などのアクションが実行される。</li>
+    <li>アラートは<b>Purviewポータルの「DLPアラート」ダッシュボード</b>（またはDefenderポータル）で調査・対応（状態管理）。</li>
+    <li><b>Endpoint DLP</b>はデバイス上の操作（USBコピー、印刷、クラウドへのアップロード）も制御。</li>
+    <li>Copilot時代の論点：DLPでラベル付きファイルをCopilot処理対象から除外できる。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-learn" target="_blank" rel="noopener">DLPアラート</a></div>
+</div>
+
+<div class="topic">
+  <h4>Communication Compliance のポリシー違反の特定 <span class="en">(Communication Compliance violations)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li>Teams/Exchange/Viva Engage/<b>Copilotの対話</b>を対象に、不適切コンテンツ（ハラスメント、脅迫、成人向け）、機密情報共有等を検出し、<b>レビュー担当者が調査・修復（削除・通知・エスカレーション）</b>。</li>
+    <li>検出には分類子・SIT・キーワードを使用。仮名化オプションあり。</li>
+    <li>「従業員のメッセージの規程違反を検出したい」→Communication Compliance、が正答パターン（IRMとの区別：IRM＝行動、CC＝メッセージ内容）。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/communication-compliance" target="_blank" rel="noopener">Communication Compliance</a></div>
+</div>
+
+<div class="topic">
+  <h4>Activity explorer によるユーザーアクティビティの確認 <span class="en">(activity explorer)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>ラベル付け・ラベル変更/削除、DLP一致、ファイル操作（コピー、印刷等）といった<b>データに対するアクティビティを時系列で可視化</b>（30日分等）。</li>
+    <li>「ラベルのダウングレードが誰によって行われたか監視したい」→Activity explorer。</li>
+    <li>Data Explorer（所在）との対比で覚える。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer" target="_blank" rel="noopener">Activity explorer</a></div>
+</div>
+
+<div class="topic">
+  <h4>DSPM for AI による AI アクティビティの発見と管理 <span class="en">(DSPM for AI)</span><span class="lv h">出題可能性：高（新試験の目玉）</span></h4>
+  <ul>
+    <li>旧称「AI Hub」。<b>Copilot・他社生成AI（ChatGPT等）の利用状況を一元的に可視化</b>し、プロンプト/応答に含まれる機密情報のリスクを分析、<b>ワンクリックポリシー（推奨事項からDLP/IRM等を展開）</b>を提供。</li>
+    <li>主要画面：概要（レポート）、推奨事項（recommendations）、ポリシー、アクティビティエクスプローラー（AI対話の詳細）。</li>
+    <li>「組織内の生成AI利用と機密データリスクを把握したい」→DSPM for AI、が正答パターン。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/dspm-for-ai" target="_blank" rel="noopener">DSPM for AI</a></div>
+</div>
+
+<div class="topic">
+  <h4>Content search（コンテンツ検索）によるファイル・メールの検索 <span class="en">(Content search / eDiscovery)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>Purview eDiscoveryの基本機能。<b>メールボックス・SharePoint・OneDrive・Teams横断でキーワード/条件検索</b>し、結果の統計確認・エクスポートが可能。</li>
+    <li>eDiscoveryの段階：<b>Content search（検索・エクスポート）→ eDiscovery (Standard)（＋ケース管理・ホールド）→ eDiscovery (Premium)（＋カストディアン管理・分析・レビュー、E5）</b>。</li>
+    <li>Copilotの対話（Copilot interactions）も検索対象にできる点が本試験らしい論点。</li>
+    <li>訴訟・調査で「削除させず保全したい」→ホールド（eDiscovery hold／litigation hold）。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/purview/ediscovery-content-search" target="_blank" rel="noopener">Content search</a>｜<a href="https://learn.microsoft.com/en-us/purview/ediscovery" target="_blank" rel="noopener">eDiscovery概要</a></div>
+</div>
+
+<h3 class="sub">2-4. SharePoint の過剰共有の特定と監視（Copilot展開の実務論点）</h3>
+
+<div class="topic">
+  <h4>過剰共有（oversharing）のトラブルシューティングツール <span class="en">(oversharing tools)</span><span class="lv h">出題可能性：高</span></h4>
+  <p>Copilot展開前後の最大の実務リスク＝「権限が広すぎるサイトのデータをCopilotが表面化させる」。対策ツール群の対応付けが問われます。</p>
+  <ul>
+    <li><b>SharePoint管理センターのデータアクセスガバナンス（DAG）レポート</b>：共有リンク多発サイト、「Everyone except external users（EEEU）」適用サイト等を発見。</li>
+    <li><b>制限付きアクセス制御（RAC）／制限付きコンテンツ検出（RCD）</b>：SharePoint Advanced Managementの機能でアクセス・検索/Copilot参照を制限。</li>
+    <li><b>秘密度ラベル＋DLP</b>：機密ファイル自体を保護。</li>
+    <li><b>サイトアクセスレビュー</b>：DAGレポートからサイト所有者へ権限レビューを依頼。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/sharepoint/sharepoint-copilot-best-practices" target="_blank" rel="noopener">Copilot向けSharePointセキュリティのベストプラクティス</a></div>
+</div>
+
+<div class="topic">
+  <h4>データアクセスガバナンス（DAG）レポートの実行 <span class="en">(data access governance reports)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>実行場所：<b>SharePoint管理センター → レポート → データアクセスガバナンス</b>。</li>
+    <li>主なレポート：<b>共有リンクレポート</b>（「すべてのユーザー」リンク作成が多いサイト）、<b>秘密度ラベル適用状況</b>、<b>EEEU（外部ユーザーを除く全員）に共有されたサイト</b>、過剰共有ベースライン。</li>
+    <li>レポート結果から<b>サイトアクセスレビューの開始</b>や<b>RACの適用</b>につなげる運用フローが問われ得る。</li>
+    <li>一部レポートはSharePoint Advanced Management（SAM）ライセンスが必要。<b>Microsoft 365 CopilotライセンスにはSAMの利用権が含まれる</b>。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/sharepoint/data-access-governance-reports" target="_blank" rel="noopener">DAGレポート</a></div>
+</div>
+
+<div class="topic">
+  <h4>SharePoint Advanced Management（SAM）と制限付きアクセス制御 <span class="en">(SAM / restricted access control)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>SAM</b>＝SharePoint/OneDriveの高度なガバナンスを提供するアドオン。主要機能：
+      <ul>
+        <li><b>制限付きアクセス制御（Restricted Access Control／RAC）</b>：指定グループ以外のアクセスをサイト単位で遮断（過剰共有の即効対策）。OneDrive版もあり。</li>
+        <li><b>制限付きコンテンツ検出（Restricted Content Discovery／RCD）</b>：サイトを<b>Copilotや組織全体検索の対象から除外</b>（アクセス権はそのまま）。</li>
+        <li>DAGレポート強化、サイトライフサイクル管理（非アクティブサイトポリシー）、変更履歴、条件付きアクセスポリシー連携（認証コンテキスト）。</li>
+      </ul>
+    </li>
+    <li>RAC＝「アクセス自体を制限」、RCD＝「発見（検索/Copilot）だけを制限」の区別が最重要。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/sharepoint/advanced-management" target="_blank" rel="noopener">SharePoint Advanced Management</a>｜<a href="https://learn.microsoft.com/en-us/sharepoint/restricted-access-control" target="_blank" rel="noopener">制限付きアクセス制御</a></div>
+</div>
+</section>
+
+<!-- ============ ドメイン3 ============ -->
+<section class="dom" id="dom3">
+<h2 class="domh">ドメイン3：Copilot とエージェントの基本管理タスク<span class="w">25–30%</span></h2>
+<div class="domnote">AB-900を特徴づける新領域。ライセンスモデル（月額 vs 従量課金）、Researcher/Analystの使い分け、管理センターでのエージェント管理が中心。</div>
+
+<h3 class="sub">3-1. Copilot とエージェントの機能理解</h3>
+
+<div class="topic">
+  <h4>Copilot とエージェントの組み込み機能の比較 <span class="en">(Copilot vs agents)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>Microsoft 365 Copilot（有償ライセンス）</b>：Word/Excel/PowerPoint/Outlook/Teams内のCopilot＋Graphグラウンディング付きチャット（仕事データに基づく応答）＋Copilot Analytics等。</li>
+    <li><b>Microsoft 365 Copilot Chat（追加費用なし）</b>：Web グラウンディングの安全なチャット（エンタープライズデータ保護＝EDP適用）。エージェントは従量課金で利用可。</li>
+    <li><b>エージェント（agents）</b>：特定の目的・知識・スキルを持つAIアシスタント。Copilotの機能を拡張し、<b>指示（instructions）＋知識（knowledge sources）＋アクション（actions）</b>で構成。自律的なタスク実行（トリガー起動）も可能。</li>
+    <li>作成手段のスペクトラム：組み込みエージェント（Researcher等）→ SharePoint/Copilot Chat内の簡易作成（エージェントビルダー）→ <b>Copilot Studio</b>（本格開発）→ プロコード（Agents SDK/Foundry）。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/agents-overview" target="_blank" rel="noopener">エージェント概要</a>｜<a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview" target="_blank" rel="noopener">M365 Copilot概要</a></div>
+</div>
+
+<div class="topic">
+  <h4>月額ライセンスモデルと従量課金（pay-as-you-go）の比較（SharePoint含む） <span class="en">(license vs PAYG)</span><span class="lv h">出題可能性：高（新試験の目玉）</span></h4>
+  <table>
+    <tr><th></th><th>Microsoft 365 Copilot ライセンス</th><th>従量課金（pay-as-you-go）</th></tr>
+    <tr><td>課金</td><td>ユーザー/月の定額（アドオン）</td><td>利用量ベース（<b>メッセージ数単位</b>で課金）</td></tr>
+    <tr><td>前提</td><td>対象M365ライセンス必要</td><td><b>Azureサブスクリプション＋課金ポリシーの紐付けが必要</b></td></tr>
+    <tr><td>対象</td><td>アプリ内Copilot、仕事データのチャット、フル機能</td><td>Copilot Chatでのエージェント利用、<b>SharePointエージェント</b>等をライセンス無しユーザーにも展開可能</td></tr>
+    <tr><td>向き</td><td>ヘビーユーザー・全社展開</td><td>限定利用・試行・ライセンス外ユーザーへの部分開放</td></tr>
+  </table>
+  <ul>
+    <li>SharePointエージェント等は「ライセンス保有者は定額内、非保有者は従量課金で」というハイブリッド運用が可能、という構図を理解。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/copilot-billing" target="_blank" rel="noopener">Copilotの課金（PAYG）</a>（リンク切れの場合は<a href="https://learn.microsoft.com/en-us/search/?terms=Copilot%20pay-as-you-go" target="_blank" rel="noopener">Learn内検索</a>）</div>
+</div>
+
+<div class="topic">
+  <h4>有効化/無効化できる Copilot 機能の識別 <span class="en">(enable/disable Copilot features)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li>Microsoft 365管理センターの<b>「設定」→「Copilot」（Copilot コントロールシステム／Copilot Control System）</b>で全社設定を管理。</li>
+    <li>制御例：<b>Webコンテンツへのアクセス（web search）の許可/禁止</b>、Copilot Chatのピン留め、エージェントの許可/ブロック、データ共有設定、ユーザーフィードバック。</li>
+    <li>アプリ単位ではTeamsポリシー・クラウドポリシー（Cloud Policy）等でも制御。</li>
+    <li>「特定機能だけ無効化したい」系の設問では、ライセンス剥奪ではなく設定での制御が正答になり得る。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-setup" target="_blank" rel="noopener">Copilotのセットアップ</a></div>
+</div>
+
+<div class="topic">
+  <h4>Researcher のユースケース <span class="en">(Researcher agent)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>組み込みの<b>推論（reasoning）エージェント</b>。<b>複雑・多段階の調査</b>を行い、<b>組織内データ（メール・チャット・ファイル・会議）とWebデータを統合した詳細なリサーチレポート</b>を生成。</li>
+    <li>典型ユースケース：市場分析と社内資料を組み合わせた戦略レポート、競合分析、複数ソースの統合レビュー。</li>
+    <li>vs Analyst：Researcher＝<b>文書・情報の調査統合</b>、Analyst＝<b>データ（数値）の分析</b>。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/search/?terms=Researcher%20agent%20Microsoft%20365%20Copilot" target="_blank" rel="noopener">Learn内検索：Researcher agent</a></div>
+</div>
+
+<div class="topic">
+  <h4>Analyst のユースケース <span class="en">(Analyst agent)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>組み込みの推論エージェント。<b>データアナリストのように振る舞い</b>、Excel等の生データから<b>チェーン・オブ・ソート推論とPythonコード実行</b>で分析・可視化・洞察を提供。</li>
+    <li>典型ユースケース：売上データの傾向分析、需要予測、複数スプレッドシートの突合分析。</li>
+    <li>「スプレッドシートのデータから傾向を分析させたい」→Analyst、「複数文書から包括的レポート」→Researcher。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/search/?terms=Analyst%20agent%20Microsoft%20365%20Copilot" target="_blank" rel="noopener">Learn内検索：Analyst agent</a></div>
+</div>
+
+<div class="topic">
+  <h4>カスタムエージェントのユースケース <span class="en">(custom agents)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>組み込みエージェントで足りない場合に、<b>自組織の知識・業務プロセスに特化</b>したエージェントを作成：例）人事FAQ、IT ヘルプデスク、契約書確認、SharePointサイトの文書に答えるサイト専用エージェント。</li>
+    <li>作成ツールの選択基準：
+      <ul>
+        <li><b>エージェントビルダー（Copilot Chat内・宣言型）</b>：ノーコード・個人/小規模用。</li>
+        <li><b>SharePointエージェント</b>：サイト/ライブラリを知識源にワンクリック作成。</li>
+        <li><b>Copilot Studio</b>：本格的なローコード開発（トリガー、アクション、外部コネクタ、自律動作）。</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank" rel="noopener">Copilot Studioドキュメント</a></div>
+</div>
+
+<h3 class="sub">3-2. Copilot の基本管理タスク</h3>
+
+<div class="topic">
+  <h4>Copilot ライセンスの割り当て <span class="en">(assign Copilot licenses)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>場所：<b>Microsoft 365管理センター →「課金情報」→「ライセンス」→ Microsoft 365 Copilot を選択しユーザー/グループへ割当</b>。Entraのグループベース割当も可。</li>
+    <li>管理センターの「Copilot」ページ（Copilot コントロールシステム）からも割当導線がある。</li>
+    <li>前提ライセンス（E3/E5/Business Standard/Premium等）の確認が必要。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-licensing" target="_blank" rel="noopener">Copilotライセンス</a>（リンク切れの場合は<a href="https://learn.microsoft.com/en-us/search/?terms=Microsoft%20365%20Copilot%20licensing" target="_blank" rel="noopener">Learn内検索</a>）</div>
+</div>
+
+<div class="topic">
+  <h4>従量課金（PAYG）課金ポリシーの監視と管理 <span class="en">(pay-as-you-go billing policies)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>セットアップ：<b>Azureサブスクリプション＋リソースグループを指定して課金ポリシー（billing policy）を作成</b>（M365管理センターのCopilot設定または Power Platform管理センター）。</li>
+    <li>ポリシーで<b>対象ユーザー/グループ（誰の従量利用を許可するか）</b>を制御。</li>
+    <li>利用量（メッセージ消費）はレポートで監視し、<b>Azureのコスト管理（Cost Management）</b>で請求を確認。予算アラート設定が推奨。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/search/?terms=Copilot%20pay-as-you-go%20billing" target="_blank" rel="noopener">Learn内検索：PAYG billing</a></div>
+</div>
+
+<div class="topic">
+  <h4>Copilot 利用状況と定着の監視（Copilot Analytics・M365管理センター） <span class="en">(monitor usage and adoption)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>M365管理センターの使用状況レポート（Usage reports）→ Microsoft 365 Copilot</b>：アプリ別の利用ユーザー数、最終利用日等。既定でユーザー名は仮名化可能（プライバシー設定）。</li>
+    <li><b>Copilot Analytics／Copilotダッシュボード（Viva Insightsで提供）</b>：定着状況（adoption）、利用傾向、影響（会議時間・メール時間等との相関）を分析。リーダー向け。</li>
+    <li>使い分け：管理者の運用監視→管理センターレポート、経営層向けROI/定着分析→Copilotダッシュボード。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard" target="_blank" rel="noopener">Copilotダッシュボード</a>｜<a href="https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage" target="_blank" rel="noopener">Copilot使用状況レポート</a></div>
+</div>
+
+<div class="topic">
+  <h4>プロンプトの管理（保存・共有・スケジュール・削除） <span class="en">(manage prompts)</span><span class="lv m">出題可能性：中</span></h4>
+  <ul>
+    <li>ユーザーは有用なプロンプトを<b>保存（save）</b>し、<b>チームと共有（share）</b>できる（Copilot Chat／プロンプトギャラリー＝Prompt Gallery）。</li>
+    <li><b>スケジュール（scheduled prompts）</b>：定期実行するプロンプト（例：毎朝の要約）を設定可能。</li>
+    <li>不要になったプロンプトの<b>削除</b>、共有プロンプトの管理も出題対象として明記されている。</li>
+    <li>管理者視点では、組織向けプロンプトの整備が定着施策になる。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/search/?terms=Copilot%20prompt%20gallery%20save%20share" target="_blank" rel="noopener">Learn内検索：Prompt Gallery</a></div>
+</div>
+
+<h3 class="sub">3-3. エージェントの基本管理タスク</h3>
+
+<div class="topic">
+  <h4>エージェントへのユーザーアクセスの構成 <span class="en">(configure user access to agents)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>場所：<b>Microsoft 365管理センター →「設定」→「統合アプリ（Integrated apps）」／Copilotの「エージェント」管理画面</b>。</li>
+    <li>エージェントごとに<b>許可/ブロック、展開対象（全社/特定ユーザー・グループ）</b>を制御。</li>
+    <li>Teams内エージェントはTeamsの「アプリのアクセス許可ポリシー」でも制御。Copilot Studio製はPower Platform管理センターの共有・環境設定も関与。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps" target="_blank" rel="noopener">エージェントの管理（統合アプリ）</a></div>
+</div>
+
+<div class="topic">
+  <h4>エージェントの作成 <span class="en">(create an agent)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>エージェントビルダー（Copilot Chatから起動）</b>：会話形式（Describe）または構成画面（Configure）で、<b>名前・指示（instructions）・知識源（SharePointサイト/ファイル等）</b>を指定して作成→自分用/共有。</li>
+    <li><b>SharePointエージェント</b>：サイトやドキュメントライブラリで「エージェントを作成」→そのコンテンツを知識源とするエージェントが即時作成。</li>
+    <li><b>Copilot Studio</b>：トピック、トリガー、アクション（Power Automate/コネクタ）、外部公開チャネルまで含む本格開発→<b>発行（publish）→管理者承認→展開</b>。</li>
+    <li>基本構成要素「<b>名前/説明・指示・知識・アクション（＋トリガー）</b>」は英語用語でも覚える。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/copilot-conversational-agents" target="_blank" rel="noopener">Copilot Studioでのエージェント作成</a>（リンク切れの場合は<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank" rel="noopener">Copilot Studioトップ</a>）</div>
+</div>
+
+<div class="topic">
+  <h4>エージェントの承認プロセスの理解 <span class="en">(agent approval process)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li>作成者がエージェントを<b>組織へ公開申請（submit）→ 管理者がMicrosoft 365管理センター（統合アプリ／エージェント管理）で審査 → 承認（approve）/拒否（reject） → 展開（deploy：対象ユーザー指定）</b>という流れ。</li>
+    <li>管理者は事前に<b>誰がエージェントを作成・共有できるか</b>（Copilot Studioのメーカー制御、共有制限設定）も governance として構成。</li>
+    <li>組織外提供のエージェント（ストア/パートナー製）も同じ統合アプリの承認導線で許可/ブロック。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-copilot-agents-integrated-apps" target="_blank" rel="noopener">エージェントの承認と展開</a></div>
+</div>
+
+<div class="topic">
+  <h4>エージェントの監視（使用状況・運用インサイト・ライフサイクル） <span class="en">(monitor agents: M365 admin center + PPAC)</span><span class="lv h">出題可能性：高</span></h4>
+  <ul>
+    <li><b>Microsoft 365管理センター</b>：エージェントの一覧・状態・利用状況レポート（誰がどのエージェントをどれだけ使ったか）、従量課金メッセージ消費の確認。</li>
+    <li><b>Power Platform管理センター（PPAC）</b>：Copilot Studio製エージェントの<b>環境単位の管理、分析（セッション数、解決率等）、容量/メッセージ消費、DLPポリシー（コネクタ制御）</b>。</li>
+    <li><b>ライフサイクル</b>：作成→テスト→公開/承認→展開→監視→更新→<b>非アクティブ化/削除（棚卸し）</b>。放置エージェントの整理もガバナンス論点。</li>
+    <li>「Copilot Studio製エージェントの詳細分析はどこで見るか」→PPAC、「組織全体のエージェント在庫と承認」→M365管理センター、という切り分けが頻出想定。</li>
+  </ul>
+  <div class="links">🔗 <a href="https://learn.microsoft.com/en-us/power-platform/admin/" target="_blank" rel="noopener">Power Platform管理ドキュメント</a>｜<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview" target="_blank" rel="noopener">Copilot Studio分析</a></div>
+</div>
+</section>
+
+<!-- ============ リソース ============ -->
+<section class="info" id="resources">
+  <h3>公式学習リソース（確認済みリンク）</h3>
+  <p><b>公式学習パスは2本・計6モジュール</b>（無料・これがAB-900対策の本線です）：</p>
+  <table>
+    <tr><th>学習パス</th><th>モジュール</th></tr>
+    <tr>
+      <td rowspan="3"><a href="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-administration/" target="_blank" rel="noopener">Explore Microsoft 365 administration</a></td>
+      <td><a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/" target="_blank" rel="noopener">Explore Microsoft 365 security foundations</a>（ゼロトラスト・ID・脅威保護）</td>
+    </tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/training/modules/introduction-microsoft-365-core-services-admin-control/" target="_blank" rel="noopener">Introduction to Microsoft 365 core services and admin controls</a>（管理センター・Teams/Exchange/SharePoint基礎）</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/training/modules/protect-govern-data-microsoft-365/" target="_blank" rel="noopener">Protect and govern Microsoft 365 data</a>（Purview全般）</td></tr>
+    <tr>
+      <td rowspan="3"><a href="https://learn.microsoft.com/en-us/training/paths/explore-microsoft-365-copilot-agent-administration/" target="_blank" rel="noopener">Explore Microsoft 365 Copilot and agent administration</a></td>
+      <td><a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-copilot-agents/" target="_blank" rel="noopener">Explore Microsoft 365 Copilot and agents</a>（アーキテクチャ・ライセンス・ユースケース）</td>
+    </tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/training/modules/perform-admin-tasks-microsoft-365-copilot/" target="_blank" rel="noopener">Perform basic administrative tasks for Microsoft 365 Copilot</a>（ライセンス・課金・プロンプト・定着）</td></tr>
+    <tr><td><a href="https://learn.microsoft.com/en-us/training/modules/perform-admin-tasks-microsoft-365-copilot-agents/" target="_blank" rel="noopener">Perform basic administrative tasks for Microsoft 365 Copilot agents</a>（アクセス構成・作成・承認・監視）</td></tr>
+  </table>
+  <ul>
+    <li><b><a href="https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/practice/assessment?assessment-type=practice&assessmentId=428463062&practice-assessment-type=certification" target="_blank" rel="noopener">公式練習アセスメント（Practice Assessment・無料）</a></b>：本番の出題スタイルに最も近い公式教材。仕上げに必ず実施推奨。</li>
+    <li><a href="https://aka.ms/examdemo" target="_blank" rel="noopener">試験サンドボックス</a>：本番UI・問題形式（複数選択、ドロップダウン、はい/いいえ等）を事前体験。</li>
+    <li>公式研修コース：AB-900T00「Introduction to Microsoft 365 and AI administration」（講師付き1日コース）。</li>
+  </ul>
+</section>
+
+<!-- ============ 注記 ============ -->
+<section class="info" id="notes">
+  <h3>情報源と信頼度に関する注記</h3>
+  <ul>
+    <li><b>直接確認済み（2026年7月26日取得）</b>：公式Study Guide（Skills measured as of July 22, 2026）、認定ページ（試験時間45分・合格700点・英語のみ・Practice Assessment有）、公式学習パス2本のモジュール構成。本ガイドの構成・出題範囲・比率はすべて公式Study Guideの記載に基づきます。</li>
+    <li><b>推定を含む情報</b>：各トピックの「出題可能性」レベルは、公式のドメイン比率・サブスキル記載順・Fundamentals試験の一般的傾向からの<b>AI推定</b>です。実際の出題を保証するものではありません。問題数40〜60問はサードパーティ情報で未検証です。</li>
+    <li><b>リンクについて</b>：主要リンクは定番の公式URLを使用していますが、Microsoft Learnは構成変更が多いため、リンク切れの際はページ内に記載のLearn内検索リンクをご利用ください。</li>
+    <li>本試験は2025年後半に登場した新しい試験のため、実受験者の詳細な出題報告は少なく、「実試験の再現度」には限界があります。出題編は公式Study Guideのサブスキル全項目を網羅する方針で毎回追加していきます。</li>
+  </ul>
+</section>
+
+<footer>
+  AB-900 合格ガイド【解説編】｜2026年7月26日作成｜準拠：Study guide for Exam AB-900（Skills measured as of July 22, 2026）<br>
+  出典：<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900" target="_blank" rel="noopener">Microsoft Learn 公式Study Guide</a>／<a href="https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/" target="_blank" rel="noopener">認定ページ</a>
+</footer>
+
+</div>
+</body>
+</html>
